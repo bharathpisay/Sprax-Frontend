@@ -1,0 +1,221 @@
+/* ==========================================================================
+   Footer — the one pearl surface every page ends on; the official lockup
+   sits here at full size, on the light ground it was drawn for.
+   ========================================================================== */
+
+.site-footer {
+  position: relative;
+  z-index: var(--z-content);
+  background: var(--pearl);
+  color: var(--fg);
+  padding-block: clamp(36px, 4.5vw, 70px) 36px;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* a single gold seam where the dark site meets the pearl plate */
+.site-footer::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent 0%, var(--gold) 22%, var(--champagne) 50%, var(--gold) 78%, transparent 100%);
+  opacity: 0.9;
+}
+
+/* faint architectural grid, fading out toward the bottom */
+.site-footer::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, rgba(11, 23, 45, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(11, 23, 45, 0.045) 1px, transparent 1px);
+  background-size: calc((100% - 2 * var(--gutter)) / 12) 96px;
+  background-position: var(--gutter) 0;
+  mask-image: linear-gradient(to bottom, #000 0%, transparent 70%);
+}
+
+.site-footer__top {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: clamp(40px, 6vw, 120px);
+  align-items: end;
+  padding-bottom: clamp(48px, 6vw, 88px);
+  border-bottom: 1px solid var(--hairline);
+}
+
+.site-footer__logo {
+  width: min(520px, 100%);
+}
+
+.site-footer__intro {
+  display: grid;
+  gap: 32px;
+  justify-items: start;
+}
+
+.site-footer__statement {
+  font-size: clamp(1.4rem, 2.3vw, 2.4rem);
+  font-stretch: 110%;
+  font-weight: 340;
+  line-height: 1.12;
+  letter-spacing: -0.022em;
+  max-width: 18em;
+  text-wrap: balance;
+}
+
+.site-footer__top-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding: 0;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--fg-2);
+  transition: color var(--dur-2) var(--ease-out);
+}
+.site-footer__top-btn svg {
+  width: 10px;
+  height: 14px;
+  transition: transform var(--dur-2) var(--ease-out);
+}
+.site-footer__top-btn:hover {
+  color: var(--accent-text);
+}
+.site-footer__top-btn:hover svg {
+  transform: translateY(-4px);
+}
+
+.site-footer__grid {
+  display: grid;
+  grid-template-columns: minmax(150px, 0.7fr) minmax(0, 3fr) minmax(200px, 0.9fr);
+  gap: clamp(32px, 4vw, 72px);
+  padding-block: clamp(48px, 6vw, 88px);
+}
+
+.site-footer__services {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(24px, 3vw, 48px);
+}
+
+.site-footer__heading {
+  margin-bottom: 22px;
+  color: var(--accent-text);
+}
+
+.site-footer__col ul {
+  display: grid;
+  gap: 12px;
+}
+
+.site-footer__col a {
+  position: relative;
+  display: inline-flex;
+  gap: 10px;
+  font-size: 0.95rem;
+  line-height: 1.4;
+  color: var(--fg-2);
+  transition: color var(--dur-2) var(--ease-out);
+}
+.site-footer__col a::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -3px;
+  height: 1px;
+  background: var(--gold-deep);
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 0.6s var(--ease-out);
+}
+.site-footer__col a:hover {
+  color: var(--fg);
+}
+.site-footer__col a:hover::after {
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+
+.site-footer__num {
+  flex: none;
+  padding-top: 0.2em;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  color: var(--accent-text);
+}
+
+/* products sit under the services, in the same three-column grid, one column per group */
+.site-footer__products {
+  grid-column: 2;
+  grid-row: 2;
+}
+
+.site-footer__contact dl {
+  display: grid;
+  gap: 18px;
+}
+.site-footer__contact dt {
+  margin-bottom: 6px;
+  font-size: 0.82rem;
+  color: var(--fg-3);
+}
+.site-footer__contact dd {
+  font-size: 0.95rem;
+  color: var(--fg-2);
+}
+
+.site-footer__bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px 32px;
+  padding-top: 28px;
+  border-top: 1px solid var(--hairline);
+  font-size: 0.8rem;
+  color: var(--fg-3);
+}
+.site-footer__tagline {
+  font-size: 0.66rem;
+  color: var(--accent-text);
+}
+
+@media (max-width: 1080px) {
+  .site-footer__grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .site-footer__services {
+    grid-column: 1 / -1;
+    grid-row: 1;
+  }
+  .site-footer__products {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+}
+
+@media (max-width: 760px) {
+  .site-footer__top {
+    grid-template-columns: 1fr;
+    align-items: start;
+  }
+  .site-footer__services {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+  .site-footer__grid {
+    grid-template-columns: 1fr;
+  }
+  .site-footer__bottom {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

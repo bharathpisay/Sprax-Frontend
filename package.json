@@ -1,0 +1,37 @@
+{
+  "name": "sprax-global",
+  "private": true,
+  "version": "1.0.0",
+  "description": "SPRAX GLOBAL — corporate website. Built on vision. Driven by value.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "typecheck": "tsc --noEmit",
+    "build:client": "vite build",
+    "build:ssr": "vite build --ssr src/entry-server.tsx --outDir dist-ssr",
+    "build": "npm run typecheck && npm run build:client && npm run build:ssr && node scripts/prerender.mjs",
+    "preview": "vite preview --port 4173 --strictPort"
+  },
+  "engines": {
+    "node": ">=20.19"
+  },
+  "dependencies": {
+    "@fontsource-variable/archivo": "^5.3.1",
+    "@fontsource-variable/geist-mono": "^5.3.1",
+    "gsap": "^3.15.1",
+    "lenis": "^1.3.30",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router": "^7.18.7",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@types/three": "^0.187.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "typescript": "^5.9.3",
+    "vite": "^8.4.2"
+  }
+}

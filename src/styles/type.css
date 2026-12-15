@@ -1,0 +1,159 @@
+/* ==========================================================================
+   Typography — one variable superfamily (Archivo: width + weight axes)
+   Extended widths echo the emblem's wide wordmark; normal width for reading.
+   ========================================================================== */
+
+.t-mega {
+  font-size: clamp(3.1rem, 9.4vw, 11.5rem);
+  font-stretch: 122%;
+  font-weight: 330;
+  line-height: 0.88;
+  letter-spacing: -0.04em;
+}
+
+.t-display {
+  font-size: clamp(2.6rem, 6.2vw, 7.4rem);
+  font-stretch: 116%;
+  font-weight: 340;
+  line-height: 0.94;
+  letter-spacing: -0.035em;
+}
+
+.t-h1 {
+  font-size: clamp(2.4rem, 5.2vw, 6rem);
+  font-stretch: 114%;
+  font-weight: 340;
+  line-height: 0.98;
+  letter-spacing: -0.032em;
+}
+
+.t-h2 {
+  font-size: clamp(2rem, 3.9vw, 4.4rem);
+  font-stretch: 110%;
+  font-weight: 360;
+  line-height: 1.02;
+  letter-spacing: -0.026em;
+}
+
+.t-h3 {
+  font-size: clamp(1.35rem, 1.85vw, 2rem);
+  font-stretch: 106%;
+  font-weight: 430;
+  line-height: 1.16;
+  letter-spacing: -0.012em;
+}
+
+.t-h4 {
+  font-size: clamp(1.1rem, 1.25vw, 1.3rem);
+  font-stretch: 104%;
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: -0.005em;
+}
+
+.t-lead {
+  font-size: clamp(1.12rem, 1.42vw, 1.5rem);
+  font-weight: 330;
+  line-height: 1.55;
+  letter-spacing: -0.006em;
+  color: var(--fg-2);
+}
+
+.t-body {
+  font-size: clamp(0.98rem, 1.02vw, 1.07rem);
+  line-height: 1.72;
+  color: var(--fg-2);
+}
+
+.t-small {
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: var(--fg-3);
+}
+
+.t-label {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 420;
+  line-height: 1.4;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--fg-3);
+}
+
+.t-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.9em;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 450;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent-text);
+}
+.t-eyebrow::before {
+  content: '';
+  width: 28px;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.8;
+}
+
+/* Wide, tracked caps — the voice of the "GLOBAL" wordmark */
+.t-wide {
+  font-stretch: 125%;
+  font-weight: 460;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+}
+
+.t-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+}
+
+.t-gold {
+  color: var(--accent-text);
+}
+
+/* Metallic text fill (used sparingly, on large display words) */
+.t-metal-gold {
+  background: var(--grad-gold);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.t-metal-silver {
+  background: var(--grad-silver);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.t-balance {
+  text-wrap: balance;
+}
+.t-pretty {
+  text-wrap: pretty;
+}
+
+/* split-text helpers */
+.split-line {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding-bottom: 0.12em;
+  margin-bottom: -0.12em;
+}
+.split-line > span {
+  display: inline-block;
+  will-change: transform;
+}
+.split-word {
+  display: inline-block;
+  white-space: pre;
+}

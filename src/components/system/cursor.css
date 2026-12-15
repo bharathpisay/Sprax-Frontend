@@ -1,0 +1,128 @@
+/* Viewfinder reticle that trails the system cursor (fine pointers only) */
+.cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: var(--z-cursor);
+  width: 0;
+  height: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.35s var(--ease-out);
+  --c: rgba(197, 163, 104, 0.85);
+}
+.cursor.is-visible {
+  opacity: 1;
+}
+.cursor.is-light {
+  --c: rgba(138, 106, 54, 0.9);
+}
+
+.cursor__frame {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  transform: translate(-50%, -50%);
+  transition:
+    width 0.55s var(--ease-out),
+    height 0.55s var(--ease-out),
+    background-color 0.4s var(--ease-out),
+    opacity 0.3s var(--ease-out),
+    scale 0.35s var(--ease-out);
+}
+
+.cursor__c {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  border-color: var(--c);
+  border-style: solid;
+  border-width: 0;
+  transition:
+    border-color 0.4s var(--ease-out),
+    width 0.5s var(--ease-out),
+    height 0.5s var(--ease-out);
+}
+.cursor__c--tl {
+  top: 0;
+  left: 0;
+  border-top-width: 1px;
+  border-left-width: 1px;
+}
+.cursor__c--tr {
+  top: 0;
+  right: 0;
+  border-top-width: 1px;
+  border-right-width: 1px;
+}
+.cursor__c--bl {
+  bottom: 0;
+  left: 0;
+  border-bottom-width: 1px;
+  border-left-width: 1px;
+}
+.cursor__c--br {
+  bottom: 0;
+  right: 0;
+  border-bottom-width: 1px;
+  border-right-width: 1px;
+}
+
+.cursor__label {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--champagne);
+  opacity: 0;
+  transform: translateY(4px);
+  transition:
+    opacity 0.3s var(--ease-out),
+    transform 0.45s var(--ease-out);
+}
+
+/* framing a link or control */
+.cursor.is-hover .cursor__frame {
+  width: 52px;
+  height: 52px;
+}
+.cursor.is-hover .cursor__c {
+  width: 11px;
+  height: 11px;
+}
+
+/* a labelled target: the frame becomes a small caption plate */
+.cursor.is-label .cursor__frame {
+  width: 112px;
+  height: 42px;
+  background: rgba(3, 6, 13, 0.78);
+}
+.cursor.is-label.is-light .cursor__frame {
+  background: rgba(248, 249, 252, 0.9);
+}
+.cursor.is-label.is-light .cursor__label {
+  color: var(--gold-ink);
+}
+.cursor.is-label .cursor__label {
+  opacity: 1;
+  transform: none;
+  transition-delay: 0.08s;
+}
+
+.cursor.is-text .cursor__frame {
+  opacity: 0;
+}
+.cursor.is-down .cursor__frame {
+  scale: 0.82;
+}
+
+@media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
+  .cursor {
+    display: none;
+  }
+}

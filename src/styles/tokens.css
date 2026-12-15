@@ -1,0 +1,87 @@
+/* ==========================================================================
+   SPRAX GLOBAL — design tokens
+   Palette derived from the emblem: midnight navy, metallic gold, platinum.
+   ========================================================================== */
+
+@property --angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+
+:root {
+  /* ---- Brand palette ---------------------------------------------------- */
+  --void: #03060d;          /* Deep Space Black */
+  --abyss: #060c19;
+  --midnight: #0b172d;      /* Midnight Navy */
+  --royal: #142b49;         /* Royal Navy */
+  --navy-glow: #1f3a62;
+  --gold: #c5a368;          /* Metallic Gold */
+  --gold-bright: #dcc08a;
+  --gold-deep: #8a6a36;
+  --gold-ink: #7a5c2c;      /* gold for small text on pearl (AA 4.5:1+) */
+  --champagne: #e8d3a5;     /* Champagne Gold */
+  --platinum: #bfc1c5;      /* Platinum Silver */
+  --steel: #8b919b;
+  --pearl: #f8f9fc;         /* Pearl White */
+  --pearl-2: #eef0f5;
+  --pearl-3: #e2e5ec;
+  --ink: #0b172d;
+  --ink-2: #3a4558;
+  --ink-3: #5d6778;
+
+  /* ---- Semantic (dark surfaces are the default) ------------------------- */
+  --bg: var(--void);
+  --fg: #eef1f6;
+  --fg-2: rgba(238, 241, 246, 0.74);
+  --fg-3: rgba(238, 241, 246, 0.52);
+  --hairline: rgba(191, 193, 197, 0.13);
+  --hairline-strong: rgba(191, 193, 197, 0.24);
+  --hairline-gold: rgba(197, 163, 104, 0.38);
+  --accent: var(--gold);
+  --accent-text: var(--gold);
+
+  /* ---- Metallic gradients ------------------------------------------------ */
+  --grad-gold: linear-gradient(115deg, #8a6a36 0%, #c5a368 28%, #f1e2bd 48%, #c5a368 66%, #9a7a44 100%);
+  --grad-silver: linear-gradient(115deg, #7d838d 0%, #bfc1c5 32%, #f4f5f8 50%, #b4b8bf 70%, #868c96 100%);
+  --grad-navy: linear-gradient(160deg, #1f3a62 0%, #142b49 40%, #0b172d 100%);
+
+  /* ---- Type -------------------------------------------------------------- */
+  --font-sans: 'Archivo Variable', 'Archivo', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'Geist Mono Variable', 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* ---- Motion ------------------------------------------------------------ */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-lux: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-in: cubic-bezier(0.7, 0, 0.84, 0);
+  --dur-1: 180ms;
+  --dur-2: 420ms;
+  --dur-3: 800ms;
+
+  /* ---- Layout ------------------------------------------------------------ */
+  --gutter: clamp(20px, 4.4vw, 76px);
+  --max: 1680px;
+  --header-h: 84px;
+  --chamfer: 10px;
+  --z-canvas: 0;
+  --z-content: 2;
+  --z-header: 50;
+  --z-menu: 45;
+  --z-cursor: 90;
+  --z-transition: 95;
+  --z-intro: 100;
+}
+
+/* Light ("pearl") surfaces flip the semantic tokens */
+.theme-pearl {
+  --bg: var(--pearl);
+  --fg: var(--ink);
+  --fg-2: rgba(11, 23, 45, 0.76);
+  --fg-3: rgba(11, 23, 45, 0.56);
+  --hairline: rgba(11, 23, 45, 0.12);
+  --hairline-strong: rgba(11, 23, 45, 0.22);
+  --hairline-gold: rgba(138, 106, 54, 0.45);
+  --accent: var(--gold-deep);
+  --accent-text: var(--gold-ink);
+}

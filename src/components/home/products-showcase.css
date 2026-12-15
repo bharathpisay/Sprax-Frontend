@@ -1,0 +1,87 @@
+/* ==========================================================================
+   Home: SPRAX GLOBAL's own products — three chamfered panels, one per group.
+   Link rows and the metal edge come from disciplines.css.
+   ========================================================================== */
+
+/* the services gallery that follows brings its own top spacing */
+.pshow {
+  padding-bottom: 0;
+}
+
+.pshow__head {
+  display: grid;
+  gap: 20px 48px;
+  margin-bottom: clamp(28px, 3.4vw, 52px);
+}
+.pshow__heading {
+  display: grid;
+  gap: 20px;
+}
+.pshow__lead {
+  max-width: 32rem;
+}
+
+.pshow__groups {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.pshow-group {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: 18px;
+  padding: clamp(22px, 2.2vw, 36px);
+  overflow: hidden;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.025), rgba(255, 255, 255, 0) 40%),
+    linear-gradient(160deg, rgba(20, 43, 73, 0.55), rgba(6, 12, 25, 0.85));
+  border: 1px solid var(--hairline);
+  clip-path: polygon(0 0, calc(100% - 22px) 0, 100% 22px, 100% 100%, 22px 100%, 0 calc(100% - 22px));
+}
+.pshow-group__name {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 450;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--fg-2);
+}
+
+.pshow__all {
+  margin-top: clamp(22px, 2.6vw, 36px);
+}
+
+/* wide screens: heading and lead share one row */
+@media (min-width: 1100px) {
+  .pshow__head {
+    grid-template-columns: auto minmax(0, 32rem);
+    justify-content: space-between;
+    align-items: end;
+  }
+}
+
+/* the lists line up even when a long group name wraps */
+@media (min-width: 900px) {
+  .pshow__groups {
+    grid-template-rows: auto 1fr;
+  }
+  .pshow-group {
+    grid-row: span 2;
+    grid-template-rows: subgrid;
+  }
+  /* shorter lists keep their row height instead of stretching to the tallest */
+  .pshow-group > ul {
+    align-content: start;
+  }
+}
+
+@media (max-width: 899px) {
+  .pshow__groups {
+    grid-template-columns: 1fr;
+  }
+}

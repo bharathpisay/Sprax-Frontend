@@ -1,0 +1,115 @@
+.nf {
+  position: relative;
+  display: grid;
+  align-items: center;
+  min-height: 100svh;
+  padding-block: calc(var(--header-h) + 60px) 80px;
+  overflow: hidden;
+  isolation: isolate;
+}
+.nf__art {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+.nf__ribbon {
+  position: absolute;
+  right: -10vw;
+  top: 50%;
+  width: min(80vw, 1100px);
+  aspect-ratio: 1;
+  translate: 0 -50%;
+  opacity: 0.8;
+}
+.nf__pieces {
+  position: absolute;
+  right: 8vw;
+  top: 50%;
+  width: min(34vw, 460px);
+  aspect-ratio: 748 / 688;
+  translate: 0 -50%;
+}
+.nf__piece {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 20px 26px rgba(0, 0, 0, 0.5));
+}
+.nf__piece--navy {
+  filter: drop-shadow(0 0 30px rgba(40, 80, 150, 0.5)) drop-shadow(0 20px 26px rgba(0, 0, 0, 0.5));
+  animation: nf-drift-a 9s var(--ease-in-out) infinite alternate;
+}
+.nf__piece--gold {
+  animation: nf-drift-b 11s var(--ease-in-out) infinite alternate;
+}
+.nf__piece--silver {
+  animation: nf-drift-c 10s var(--ease-in-out) infinite alternate;
+}
+@keyframes nf-drift-a {
+  from {
+    transform: translate(-16%, -14%) rotate(-9deg);
+  }
+  to {
+    transform: translate(-24%, -6%) rotate(-3deg);
+  }
+}
+@keyframes nf-drift-b {
+  from {
+    transform: translate(4%, 16%) rotate(7deg);
+  }
+  to {
+    transform: translate(-6%, 24%) rotate(12deg);
+  }
+}
+@keyframes nf-drift-c {
+  from {
+    transform: translate(22%, 2%) rotate(10deg);
+  }
+  to {
+    transform: translate(30%, 12%) rotate(4deg);
+  }
+}
+.nf__inner {
+  display: grid;
+  gap: 26px;
+  justify-items: start;
+}
+.nf__code {
+  font-size: clamp(6rem, 18vw, 18rem);
+  font-stretch: 125%;
+  font-weight: 200;
+  line-height: 0.8;
+  letter-spacing: -0.05em;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(197, 163, 104, 0.5);
+}
+.nf__title {
+  max-width: 11em;
+}
+.nf__lead {
+  max-width: 30em;
+}
+.nf__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 22px 36px;
+  margin-top: 8px;
+}
+@media (max-width: 899px) {
+  .nf__pieces {
+    right: -6vw;
+    top: 22%;
+    width: 52vw;
+    opacity: 0.55;
+  }
+  .nf__ribbon {
+    opacity: 0.35;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nf__piece {
+    animation: none;
+  }
+}

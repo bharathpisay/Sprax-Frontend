@@ -1,0 +1,88 @@
+.commit {
+  position: relative;
+  z-index: var(--z-content);
+  background: var(--pearl);
+  color: var(--fg);
+  padding-block: clamp(48px, 6vw, 100px);
+  overflow: hidden;
+}
+/* a pearl plate cut at the emblem's angle where it meets the dark */
+.commit::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(70% 60% at 85% 10%, rgba(197, 163, 104, 0.13), transparent 70%),
+    radial-gradient(60% 60% at 0% 100%, rgba(20, 43, 73, 0.07), transparent 70%);
+  pointer-events: none;
+}
+
+.commit__grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: clamp(40px, 6vw, 120px);
+  align-items: start;
+}
+.commit__intro {
+  position: sticky;
+  top: calc(var(--header-h) + 40px);
+  display: grid;
+  gap: 26px;
+  justify-items: start;
+}
+.commit__note {
+  max-width: 26rem;
+}
+
+.commit__list {
+  border-top: 1px solid var(--hairline-strong);
+}
+.commit__item {
+  position: relative;
+  display: grid;
+  grid-template-columns: 3.4em 1fr auto;
+  align-items: center;
+  gap: 18px;
+  padding: clamp(24px, 3vw, 40px) 0;
+  border-bottom: 1px solid var(--hairline-strong);
+}
+.commit__num {
+  font-size: 0.78rem;
+  color: var(--accent-text);
+}
+.commit__text {
+  font-size: clamp(1.45rem, 2.6vw, 2.75rem);
+  font-stretch: 108%;
+  font-weight: 340;
+  line-height: 1.08;
+  letter-spacing: -0.024em;
+  text-wrap: balance;
+}
+.commit__mark {
+  width: 14px;
+  height: 14px;
+  transform: rotate(45deg);
+  border: 1px solid var(--gold-deep);
+  position: relative;
+}
+.commit__mark::after {
+  content: '';
+  position: absolute;
+  inset: 3px;
+  background: var(--grad-gold);
+  transform: scale(0);
+  transition: transform 0.8s var(--ease-out) 0.5s;
+}
+.commit__item.is-in .commit__mark::after {
+  transform: scale(1);
+}
+
+@media (max-width: 899px) {
+  .commit__grid {
+    grid-template-columns: 1fr;
+  }
+  .commit__intro {
+    position: static;
+  }
+}

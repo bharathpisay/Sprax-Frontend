@@ -1,0 +1,182 @@
+/* ==========================================================================
+   Products — overview cards, plus small overrides for the detail page,
+   which otherwise reuses the service-detail (svc-*) styles
+   ========================================================================== */
+
+/* ---- overview: one block per group ------------------------------------------ */
+.prd-groups {
+  display: grid;
+  gap: clamp(40px, 5vw, 72px);
+}
+.prd-group__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px 32px;
+  padding-bottom: 18px;
+  margin-bottom: 22px;
+  border-bottom: 1px solid var(--hairline-strong);
+}
+.prd-group__name {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  font-size: clamp(1.5rem, 2.4vw, 2.4rem);
+  font-stretch: 112%;
+  font-weight: 340;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+.prd-group__desc {
+  max-width: 34em;
+}
+.prd-group__notice {
+  max-width: 60em;
+  margin-top: 18px;
+}
+
+.prd-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+.prd-grid > li {
+  display: grid;
+}
+@media (max-width: 1080px) {
+  .prd-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 640px) {
+  .prd-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* chamfered navy panel; the cut lives on ::before so the focus ring is never clipped */
+.prd-card {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-rows: auto auto 1fr auto;
+  gap: 12px;
+  padding: clamp(22px, 2.2vw, 32px);
+  color: var(--fg);
+}
+.prd-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.025), rgba(255, 255, 255, 0) 40%),
+    linear-gradient(160deg, rgba(20, 43, 73, 0.55), rgba(6, 12, 25, 0.85));
+  border: 1px solid var(--hairline);
+  clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 18px 100%, 0 calc(100% - 18px));
+  transition: border-color 0.6s var(--ease-out);
+}
+.prd-card::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: calc(100% - 18px);
+  height: 2px;
+  background: var(--metal-grad);
+  transform: scaleX(0.18);
+  transform-origin: left center;
+  transition: transform 1s var(--ease-lux);
+}
+.prd-card:hover::before,
+.prd-card:focus-visible::before {
+  border-color: var(--hairline-strong);
+}
+.prd-card:hover::after,
+.prd-card:focus-visible::after {
+  transform: none;
+}
+.prd-card__num {
+  font-size: 0.75rem;
+  color: var(--metal);
+}
+.prd-card__name {
+  font-size: clamp(1.4rem, 2vw, 2rem);
+  font-stretch: 110%;
+  font-weight: 360;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  transition: color 0.4s var(--ease-out);
+}
+.prd-card__short {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--fg-3);
+}
+.prd-card__foot {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 30px;
+  margin-top: 6px;
+}
+.prd-card__arrow {
+  width: 20px;
+  margin-left: auto;
+  color: var(--fg-2);
+  transition:
+    transform 0.6s var(--ease-lux),
+    color 0.4s var(--ease-out);
+}
+.prd-card:hover .prd-card__name,
+.prd-card:focus-visible .prd-card__name {
+  color: var(--champagne);
+}
+.prd-card:hover .prd-card__arrow,
+.prd-card:focus-visible .prd-card__arrow {
+  color: var(--gold);
+  transform: translateX(4px);
+}
+
+/* ---- detail page: keep the service template, but compact ----------------------- */
+.prd .svc-hero {
+  min-height: 0;
+}
+.prd .svc-hero__meta {
+  flex-wrap: wrap;
+  row-gap: 10px;
+}
+.prd .svc-hero__art {
+  width: min(100%, 520px);
+}
+.prd .block-head {
+  margin-bottom: clamp(28px, 3.5vw, 52px);
+}
+.prd-facts {
+  grid-area: intro;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: clamp(24px, 3vw, 48px);
+}
+.prd-facts .record__row {
+  padding: 16px 0;
+}
+.svc-fit__grid.prd-fit--single {
+  grid-template-columns: 1fr;
+}
+.prd-fit--single .svc-fit__list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  column-gap: clamp(24px, 3vw, 48px);
+}
+@media (max-width: 899px) {
+  .prd .svc-hero__art {
+    width: min(100%, 360px);
+  }
+}
+@media (max-width: 1024px) {
+  .prd-facts {
+    grid-template-columns: 1fr;
+  }
+}
