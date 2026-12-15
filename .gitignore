@@ -56,13 +56,13 @@ build/
 
 .env.*
 
-.secrets
+.scripts
 
-.secrets/
+.scripts/
 
-**/.secrets
+**/.scripts
 
-**/.secrets/
+**/.scripts/
  
 # Private documentation
 
