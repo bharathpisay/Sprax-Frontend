@@ -142,29 +142,6 @@
 .orbit__text {
   max-width: 28rem;
 }
-.orbit__timer {
-  width: 100%;
-  max-width: 260px;
-  height: 1px;
-  background: var(--hairline);
-  overflow: hidden;
-}
-.orbit__timer span {
-  display: block;
-  height: 100%;
-  background: var(--grad-gold);
-  transform: scaleX(0);
-  transform-origin: left center;
-}
-.orbit__timer.is-running span {
-  animation: orbit-timer linear forwards;
-}
-@keyframes orbit-timer {
-  to {
-    transform: scaleX(1);
-  }
-}
-
 @media (max-width: 999px) {
   .orbit__grid {
     grid-template-columns: 1fr;

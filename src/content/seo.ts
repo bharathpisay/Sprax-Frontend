@@ -79,7 +79,7 @@ export const ROUTES: string[] = [...Object.keys(STATIC), ...SERVICES.map(service
 
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
-/** Static <head> markup for a route (inserted by scripts/prerender.mjs). */
+/** Static <head> markup for a route (inserted by .scripts/prerender.mjs). */
 export function headFor(pathname: string): string {
   const meta = metaFor(pathname);
   const p = normalise(pathname);

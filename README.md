@@ -84,7 +84,7 @@ src/
   pages/                Home, About, Services, ServiceDetail, Products, ProductDetail, Approach, Contact, Privacy, NotFound
   components/
     hero/               home stage: WebGL emblem host, CSS emblem fallback, intro orchestration
-    home/               manifesto, services gallery, disciplines, method orbit, commitments, closing CTA
+    home/               products showcase, services gallery, method orbit, commitments, closing CTA
     ribbon/             Canvas 2D metallic ribbon sculptures (one form per service)
     layout/             header with mega menu, mobile menu, footer, page transitions
     system/             backdrop, custom cursor, scroll-reveal manager
@@ -92,7 +92,7 @@ src/
   webgl/hero/           three.js emblem: extruded geometry, custom shaders, intro, spring physics
   lib/                  device profile, smooth scroll (Lenis), GSAP setup, springs, pointer
   styles/               tokens, base, type, shared UI
-scripts/prerender.mjs   writes dist/<route>/index.html, dist/404.html and the optional sitemap
+.scripts/prerender.mjs  writes dist/<route>/index.html, dist/404.html and the optional sitemap
 brand/original/         the logo files as supplied: never edited
 src/assets/brand/       web versions of the supplied logo (see "Brand assets")
 src/assets/services/    one illustration per service, <slug>.webp, shown in the home services gallery

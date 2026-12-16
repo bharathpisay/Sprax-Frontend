@@ -9,7 +9,7 @@
     "typecheck": "tsc --noEmit",
     "build:client": "vite build",
     "build:ssr": "vite build --ssr src/entry-server.tsx --outDir dist-ssr",
-    "build": "npm run typecheck && npm run build:client && npm run build:ssr && node scripts/prerender.mjs",
+    "build": "npm run typecheck && npm run build:client && npm run build:ssr && node .scripts/prerender.mjs",
     "preview": "vite preview --port 4173 --strictPort"
   },
   "engines": {

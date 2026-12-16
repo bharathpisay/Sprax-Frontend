@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useId, useRef, useState, type KeyboardEvent } from 'react';
-import { gsap } from '../../lib/gsap';
-import { mq } from '../../lib/device';
+import { gsap, type ScrollTrigger } from '../../lib/gsap';
+import { useSmoothScroll } from '../../lib/smooth-scroll';
 import { METHOD } from '../../content/approach';
 import { SplitText } from '../ui/SplitText';
 import { ArrowLink } from '../ui/ArrowLink';
@@ -16,7 +16,7 @@ const RY = 205;
 const TILT = (-11 * Math.PI) / 180;
 const STEP = (Math.PI * 2) / METHOD.length;
 const START = -Math.PI / 2;
-const AUTO_MS = 5200;
+const LAST = METHOD.length - 1;
 
 const at = (theta: number) => {
   const x = RX * Math.cos(theta);
@@ -38,15 +38,16 @@ const arc = (from: number, to: number) => {
 const FULL = arc(START, START + Math.PI * 2);
 
 /**
- * Five movements from vision to value, orbiting the emblem. An accessible
- * tablist: arrow keys move between stages; it advances by itself while in
- * view unless the visitor is interacting (or prefers reduced motion).
+ * Five movements from vision to value, orbiting the emblem. Scrolling the page
+ * carries the comet from Listen to Sustain as the section passes up the screen.
+ * An accessible tablist: clicking a stage or using the arrow keys scrolls to it.
  */
 export function MethodOrbit() {
   const [active, setActive] = useState(0);
-  const [paused, setPaused] = useState(false);
-  const [inView, setInView] = useState(false);
-  const rootRef = useRef<HTMLElement>(null);
+  const stageRef = useRef<HTMLDivElement>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
+  const stRef = useRef<ScrollTrigger | null>(null);
+  const { scrollTo } = useSmoothScroll();
   const trailRef = useRef<SVGPathElement>(null);
   const cometRef = useRef<SVGGElement>(null);
   const tabsRef = useRef<(HTMLButtonElement | null)[]>([]);
@@ -60,43 +61,45 @@ export function MethodOrbit() {
     cometRef.current?.setAttribute('transform', `translate(${p.x.toFixed(1)} ${p.y.toFixed(1)})`);
   }, []);
 
-  // travel forward along the orbit to the active stage
+  // the page's scroll position drives the comet: Listen when the section enters, Sustain as it leaves
   useEffect(() => {
-    let target = START + active * STEP;
-    const cur = theta.current.v;
-    if (target < cur - 1e-3) {
-      if (active === 0) target = START + Math.PI * 2;
-    }
-    const reduce = mq('(prefers-reduced-motion: reduce)');
-    const tw = gsap.to(theta.current, {
-      v: target,
-      duration: reduce ? 0 : 1.3,
-      ease: 'power3.inOut',
-      onUpdate: draw,
-      onComplete: () => {
-        if (theta.current.v >= START + Math.PI * 2 - 1e-3) theta.current.v = START;
-        draw();
-      },
-    });
-    return () => {
-      tw.kill();
+    const stage = stageRef.current;
+    const panel = panelRef.current;
+    if (!stage || !panel) return;
+    const mm = gsap.matchMedia();
+    const build = (start: string, end: string) => {
+      const tw = gsap.fromTo(
+        theta.current,
+        { v: START },
+        {
+          v: START + LAST * STEP,
+          ease: 'none',
+          onUpdate: () => {
+            draw();
+            const i = Math.round((theta.current.v - START) / STEP);
+            setActive((a) => (a === i ? a : i));
+          },
+          scrollTrigger: { trigger: stage, endTrigger: panel, start, end, scrub: 0.6, invalidateOnRefresh: true },
+        },
+      );
+      stRef.current = tw.scrollTrigger ?? null;
+      return () => {
+        stRef.current = null;
+      };
     };
-  }, [active, draw]);
+    // side by side: the stage's centre travels from 85% to 15% of the screen
+    mm.add('(min-width: 1000px)', () => build('center 85%', 'center 15%'));
+    // stacked: from the orbit near the bottom of the screen until the text below it is in view
+    mm.add('(max-width: 999px)', () => build('center 75%', 'center 30%'));
+    return () => mm.revert();
+  }, [draw]);
 
-  // only run while visible
-  useEffect(() => {
-    const el = rootRef.current;
-    if (!el) return;
-    const io = new IntersectionObserver(([e]) => setInView(e.isIntersecting), { threshold: 0.35 });
-    io.observe(el);
-    return () => io.disconnect();
-  }, []);
-
-  useEffect(() => {
-    if (!inView || paused || mq('(prefers-reduced-motion: reduce)')) return;
-    const t = window.setTimeout(() => setActive((a) => (a + 1) % METHOD.length), AUTO_MS);
-    return () => window.clearTimeout(t);
-  }, [active, inView, paused]);
+  /** clicking a stage, or the arrow keys, scrolls the page to that stage */
+  const goTo = (i: number) => {
+    const st = stRef.current;
+    if (st) scrollTo(st.start + ((st.end - st.start) * i) / LAST, { duration: 1.1 });
+    else setActive(i);
+  };
 
   const onKey = (e: KeyboardEvent<HTMLDivElement>) => {
     const dir = e.key === 'ArrowRight' || e.key === 'ArrowDown' ? 1 : e.key === 'ArrowLeft' || e.key === 'ArrowUp' ? -1 : 0;
@@ -106,25 +109,14 @@ export function MethodOrbit() {
     if (e.key === 'End') next = METHOD.length - 1;
     if (next < 0) return;
     e.preventDefault();
-    setActive(next);
+    goTo(next);
     tabsRef.current[next]?.focus();
   };
 
   const stage = METHOD[active];
-  const run = inView && !paused;
 
   return (
-    <section
-      className="orbit section"
-      ref={rootRef}
-      aria-labelledby={`${baseId}-title`}
-      onPointerEnter={() => setPaused(true)}
-      onPointerLeave={() => setPaused(false)}
-      onFocus={() => setPaused(true)}
-      onBlur={(e) => {
-        if (!e.currentTarget.contains(e.relatedTarget as Node)) setPaused(false);
-      }}
-    >
+    <section className="orbit section" aria-labelledby={`${baseId}-title`}>
       <div className="container orbit__grid">
         <div className="orbit__intro">
           <p className="t-eyebrow" data-reveal="up">
@@ -133,7 +125,7 @@ export function MethodOrbit() {
           <SplitText as="h2" id={`${baseId}-title`} className="t-h1" text="From vision to value, in *five* *movements.*" />
         </div>
 
-        <div className="orbit__stage" data-reveal="scale">
+        <div className="orbit__stage" ref={stageRef} data-reveal="scale">
           <svg className="orbit__svg" viewBox={`0 0 ${W} ${H}`} aria-hidden="true">
             <defs>
               <linearGradient id={`${baseId}-g`} x1="0" x2="1" y1="0" y2="0">
@@ -182,7 +174,7 @@ export function MethodOrbit() {
                   tabIndex={i === active ? 0 : -1}
                   className={`orbit__tab${i === active ? ' is-active' : ''}${p.y < CY ? ' is-top' : ''}`}
                   style={{ left: `${(p.x / W) * 100}%`, top: `${(p.y / H) * 100}%` }}
-                  onClick={() => setActive(i)}
+                  onClick={() => goTo(i)}
                 >
                   <span className="t-num">0{i + 1}</span>
                   <span className="orbit__tab-name">{m.title}</span>
@@ -192,16 +184,13 @@ export function MethodOrbit() {
           </div>
         </div>
 
-        <div className="orbit__panel" role="tabpanel" id={`${baseId}-panel`} aria-labelledby={`${baseId}-tab-${active}`} data-reveal="up">
+        <div className="orbit__panel" ref={panelRef} role="tabpanel" id={`${baseId}-panel`} aria-labelledby={`${baseId}-tab-${active}`} data-reveal="up">
           <div className="orbit__panel-inner" key={stage.key}>
             <p className="orbit__step t-num">
               <span className="t-gold">0{active + 1}</span> / 05 — {stage.caption}
             </p>
             <h3 className="orbit__title">{stage.title}</h3>
             <p className="t-body orbit__text">{stage.text}</p>
-          </div>
-          <div className={`orbit__timer${run ? ' is-running' : ''}`} key={`t-${active}-${run}`} aria-hidden="true">
-            <span style={{ animationDuration: `${AUTO_MS}ms` }} />
           </div>
           <ArrowLink to="/approach">Our business approach</ArrowLink>
         </div>

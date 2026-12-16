@@ -2,7 +2,7 @@ import { PRODUCT_GROUPS, PRODUCT_GROUP_ORDER, productPath, productsInGroup } fro
 import { TLink } from '../layout/PageTransition';
 import { ArrowLink } from '../ui/ArrowLink';
 import { SplitText } from '../ui/SplitText';
-// the link rows and the metal edge reuse the Disciplines blade styles
+// the link rows and the metal edge use the blade styles in disciplines.css
 import './disciplines.css';
 import './products-showcase.css';
 
