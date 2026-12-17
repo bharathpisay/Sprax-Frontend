@@ -101,7 +101,7 @@ src/
     styles/             tokens, base, type, shared UI
   assets/               brand, products, services and closing artwork (.webp)
 .scripts/prerender.mjs  writes dist/<route>/index.html, dist/404.html and the optional sitemap
-brand/original/         the logo files as supplied: never edited
+brand/original/         the logo files as supplied: never edited (local only, not in git)
 public/                 favicons, app icons, Open Graph image, robots.txt, web manifest
 ```
 
@@ -119,7 +119,7 @@ The host must:
 
 ## Brand assets
 
-The original files supplied by SPRAX GLOBAL are kept unchanged in `brand/original/`.
+The original files supplied by SPRAX GLOBAL are kept unchanged in `brand/original/`. That folder is not in the repository (see .gitignore): keep a copy of it outside git.
 
 The web versions in `src/assets/brand/` are the same artwork with only these changes:
 
