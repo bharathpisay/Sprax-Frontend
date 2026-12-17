@@ -53,7 +53,7 @@ Any 2xx response counts as success. Any other status, or a network error, shows 
 
 ## Editing content
 
-All copy and facts live in `src/content/`. No text is hard-coded in the components.
+All copy and facts live in `src/shared/content/`. No text is hard-coded in the components.
 
 | File | Contents |
 | --- | --- |
@@ -78,25 +78,30 @@ With the markers off, any fact that is still `null` is left out entirely, row an
 
 ```
 src/
-  main.tsx              client entry: hydrates prerendered HTML or renders fresh
-  entry-server.tsx      prerender entry (renderToString per route)
-  App.tsx               shell: skip link, backdrop, header, routes, footer, cursor
-  pages/                Home, About, Services, ServiceDetail, Products, ProductDetail, Approach, Contact, Privacy, NotFound
-  components/
-    hero/               home stage: WebGL emblem host, CSS emblem fallback, intro orchestration
-    home/               products showcase, services gallery, method orbit, commitments, closing CTA
-    ribbon/             Canvas 2D metallic ribbon sculptures (one form per service)
+  app/
+    main.tsx            client entry: hydrates prerendered HTML or renders fresh
+    entry-server.tsx    prerender entry (renderToString per route)
+    App.tsx             shell: skip link, backdrop, header, routes, footer, cursor
+  features/             one folder per page: the page and the parts only it uses
+    home/               Home, products spotlight, services row, method orbit
+      hero/             home stage, manifesto, intro; webgl/ is the three.js emblem
+    about/  approach/  contact/  privacy/  not-found/
+    products/           Products, ProductDetail
+    services/           Services, ServiceDetail
+  shared/               used by more than one page
     layout/             header with mega menu, mobile menu, footer, page transitions
+    page/               page hero, hero art reel, page/catalog/detail styles
+    sections/           closing call to action, commitments
+    ui/                 buttons, links, split text, card carousel, pending marker
+    emblem/             CSS emblem (pre-WebGL poster and fallback)
+    ribbon/             Canvas 2D metallic ribbon sculptures
     system/             backdrop, custom cursor, scroll-reveal manager
-    …                   about, approach, services, contact, page, ui
-  webgl/hero/           three.js emblem: extruded geometry, custom shaders, intro, spring physics
-  lib/                  device profile, smooth scroll (Lenis), GSAP setup, springs, pointer
-  styles/               tokens, base, type, shared UI
+    content/            all copy, facts and SEO (see "Editing content")
+    lib/                device profile, smooth scroll (Lenis), GSAP setup, springs, pointer
+    styles/             tokens, base, type, shared UI
+  assets/               brand, products, services and closing artwork (.webp)
 .scripts/prerender.mjs  writes dist/<route>/index.html, dist/404.html and the optional sitemap
 brand/original/         the logo files as supplied: never edited
-src/assets/brand/       web versions of the supplied logo (see "Brand assets")
-src/assets/services/    one illustration per service, <slug>.webp, shown in the home services gallery
-                        (cut from the supplied mockups in brand/original/services/; a missing file falls back to the ribbon)
 public/                 favicons, app icons, Open Graph image, robots.txt, web manifest
 ```
 

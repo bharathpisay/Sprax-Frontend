@@ -1,0 +1,421 @@
+/* ==========================================================================
+   Shared UI primitives
+   ========================================================================== */
+
+.container {
+  width: 100%;
+  max-width: var(--max);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.section {
+  position: relative;
+  padding-block: clamp(44px, 5vw, 84px);
+}
+
+/* --------------------------------------------------------------------------
+   Chamfered button — the emblem's cut corners, with a travelling gold edge
+   -------------------------------------------------------------------------- */
+.btn {
+  --h: 58px;
+  --cut: var(--chamfer);
+  --fill: var(--void);
+  --label: var(--fg);
+  --edge-a: rgba(197, 163, 104, 0.55);
+  --edge-b: rgba(232, 211, 165, 1);
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  height: var(--h);
+  padding: 0 30px 0 28px;
+  isolation: isolate;
+  color: var(--label);
+  font-size: 0.8rem;
+  font-weight: 520;
+  font-stretch: 112%;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  clip-path: polygon(var(--cut) 0, 100% 0, 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, 0 100%, 0 var(--cut));
+  transition: color var(--dur-2) var(--ease-out);
+  -webkit-tap-highlight-color: transparent;
+}
+.btn::before,
+.btn::after {
+  content: '';
+  position: absolute;
+  clip-path: inherit;
+  pointer-events: none;
+}
+/* edge: rotating conic light */
+.btn::before {
+  inset: 0;
+  z-index: -2;
+  background:
+    conic-gradient(from var(--angle), var(--edge-a) 0deg, var(--edge-b) 40deg, var(--edge-a) 90deg, rgba(197, 163, 104, 0.25) 180deg, var(--edge-a) 270deg, var(--edge-b) 320deg, var(--edge-a) 360deg);
+  animation: btn-edge 6s linear infinite;
+  animation-play-state: paused;
+}
+/* fill */
+.btn::after {
+  inset: 1px;
+  z-index: -1;
+  background: var(--fill);
+  transition: background var(--dur-2) var(--ease-out);
+}
+.btn:hover::before,
+.btn:focus-visible::before {
+  animation-play-state: running;
+  animation-duration: 2.2s;
+}
+.btn__sheen {
+  position: absolute;
+  inset: 1px;
+  z-index: -1;
+  overflow: hidden;
+  clip-path: polygon(var(--cut) 0, 100% 0, 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, 0 100%, 0 var(--cut));
+  pointer-events: none;
+}
+.btn__sheen::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -60%;
+  width: 45%;
+  background: linear-gradient(100deg, transparent, rgba(232, 211, 165, 0.22), transparent);
+  transform: skewX(-24deg);
+  transition: left 0s;
+}
+.btn:hover .btn__sheen::after {
+  left: 130%;
+  transition: left 0.9s var(--ease-out);
+}
+.btn__label {
+  position: relative;
+  display: inline-block;
+  transition: transform var(--dur-2) var(--ease-out);
+}
+.btn__icon {
+  position: relative;
+  display: inline-flex;
+  width: 22px;
+  height: 10px;
+  overflow: hidden;
+  color: var(--gold);
+}
+.btn__icon svg {
+  position: absolute;
+  inset: 0;
+  transition: transform var(--dur-2) var(--ease-out);
+}
+.btn__icon svg + svg {
+  transform: translateX(-130%);
+}
+.btn:hover .btn__icon svg:first-child {
+  transform: translateX(130%);
+}
+.btn:hover .btn__icon svg + svg {
+  transform: none;
+}
+
+.btn--solid {
+  --fill: linear-gradient(120deg, #b08c52, #c5a368 40%, #e3cd9c 60%, #c5a368);
+  --label: var(--void);
+  --edge-a: rgba(232, 211, 165, 0.9);
+  --edge-b: #fff6df;
+}
+.btn--solid .btn__icon {
+  color: var(--void);
+}
+.btn--solid:hover {
+  --fill: linear-gradient(120deg, #c5a368, #e8d3a5 50%, #c5a368);
+}
+
+.btn--ghost {
+  --fill: rgba(3, 6, 13, 0.55);
+}
+.btn--ghost:hover {
+  --fill: rgba(20, 43, 73, 0.75);
+}
+
+.theme-pearl .btn--ghost,
+.btn--ink {
+  --fill: var(--ink);
+  --label: var(--pearl);
+}
+.theme-pearl .btn--ghost:hover,
+.btn--ink:hover {
+  --fill: var(--royal);
+}
+
+.btn--sm {
+  --h: 44px;
+  --cut: 8px;
+  padding: 0 20px;
+  font-size: 0.72rem;
+  gap: 12px;
+}
+
+@keyframes btn-edge {
+  to {
+    --angle: 360deg;
+  }
+}
+
+/* Magnetic wrapper */
+.magnetic {
+  display: inline-flex;
+  will-change: transform;
+}
+
+/* --------------------------------------------------------------------------
+   Arrow link
+   -------------------------------------------------------------------------- */
+.arrow-link {
+  --c: var(--fg);
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  color: var(--c);
+  font-size: 0.78rem;
+  font-weight: 520;
+  font-stretch: 112%;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  padding-block: 8px;
+}
+.arrow-link__text {
+  position: relative;
+}
+.arrow-link__text::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -5px;
+  height: 1px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform var(--dur-2) var(--ease-out);
+}
+.arrow-link:hover .arrow-link__text::after,
+.arrow-link:focus-visible .arrow-link__text::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+.arrow-link__arrow {
+  display: inline-flex;
+  align-items: center;
+  color: var(--accent);
+}
+.arrow-link__line {
+  display: block;
+  width: 18px;
+  height: 1px;
+  background: currentColor;
+  transition: width var(--dur-2) var(--ease-out);
+}
+.arrow-link__head {
+  width: 7px;
+  height: 7px;
+  margin-left: -6px;
+  border-top: 1px solid currentColor;
+  border-right: 1px solid currentColor;
+  transform: rotate(45deg);
+}
+.arrow-link:hover .arrow-link__line,
+.arrow-link:focus-visible .arrow-link__line {
+  width: 34px;
+}
+
+/* --------------------------------------------------------------------------
+   "To be confirmed" marker for client-supplied facts
+   -------------------------------------------------------------------------- */
+.pending {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 10px 5px 9px;
+  border: 1px dashed var(--hairline-gold);
+  color: var(--accent-text);
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 450;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  line-height: 1.2;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+.pending__dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: currentColor;
+  animation: pending-pulse 2.4s var(--ease-in-out) infinite;
+}
+@keyframes pending-pulse {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Chips
+   -------------------------------------------------------------------------- */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 30px;
+  padding: 0 12px;
+  border: 1px solid var(--hairline-strong);
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--fg-2);
+  white-space: nowrap;
+}
+
+/* --------------------------------------------------------------------------
+   Scroll reveal system (the RevealManager adds .is-in as elements enter view)
+   Hidden states apply only when JS runs (html.js is set before first paint);
+   if the bundle never boots, a failsafe animation shows everything anyway.
+   -------------------------------------------------------------------------- */
+.js [data-reveal]:not(.is-in) {
+  opacity: 0;
+}
+.js [data-reveal='up']:not(.is-in) {
+  transform: translate3d(0, 34px, 0);
+}
+.js [data-reveal='blur']:not(.is-in) {
+  filter: blur(12px);
+  transform: scale(1.03);
+}
+.js [data-reveal='left']:not(.is-in) {
+  transform: translate3d(-40px, 0, 0);
+}
+.js [data-reveal='right']:not(.is-in) {
+  transform: translate3d(40px, 0, 0);
+}
+.js [data-reveal='scale']:not(.is-in) {
+  transform: scale(0.94);
+}
+.js [data-reveal='line']:not(.is-in) {
+  opacity: 1;
+  transform: scaleX(0);
+}
+.js [data-reveal='mask']:not(.is-in) {
+  opacity: 1;
+  clip-path: inset(0 0 100% 0);
+}
+.js [data-reveal='wipe']:not(.is-in) {
+  opacity: 1;
+  clip-path: polygon(0 0, 0 0, -30% 100%, -30% 100%);
+}
+[data-reveal] {
+  transition:
+    opacity 1s var(--ease-out),
+    transform 1.2s var(--ease-out),
+    filter 1.2s var(--ease-out),
+    clip-path 1.4s var(--ease-out);
+  transition-delay: calc(var(--d, 0ms) + var(--enter-delay, 0s));
+}
+[data-reveal='line'] {
+  transform-origin: left center;
+  transition: transform 1.4s var(--ease-out);
+  transition-delay: calc(var(--d, 0ms) + var(--enter-delay, 0s));
+}
+[data-reveal='wipe'].is-in {
+  clip-path: polygon(0 0, 130% 0, 100% 100%, -30% 100%);
+}
+
+/* Split-text: every word rises out of its own mask */
+.js [data-split]:not(.is-in) .split-line > span {
+  transform: translate3d(0, 108%, 0) rotate(3deg);
+}
+[data-split] .split-line > span {
+  transition: transform 1.2s var(--ease-out);
+  transition-delay: calc(var(--d, 0ms) + var(--enter-delay, 0s) + var(--i, 0) * var(--stagger, 42ms));
+  transform-origin: left bottom;
+}
+
+/* failsafe: never leave content hidden if the app fails to start */
+.js:not(.app-ready) [data-reveal],
+.js:not(.app-ready) [data-split] .split-line > span {
+  animation: reveal-failsafe 0.6s var(--ease-out) 4.5s forwards;
+}
+@keyframes reveal-failsafe {
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+    clip-path: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js [data-reveal]:not(.is-in),
+  .js [data-split]:not(.is-in) .split-line > span {
+    opacity: 1;
+    transform: none;
+    filter: none;
+    clip-path: none;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   The three metals of the emblem — one per discipline
+   -------------------------------------------------------------------------- */
+.metal-navy {
+  --metal: #3d64a3;
+  --metal-soft: rgba(61, 100, 163, 0.35);
+  --metal-grad: linear-gradient(115deg, #0b172d 0%, #1f3a62 45%, #4a72b3 60%, #142b49 100%);
+}
+.metal-gold {
+  --metal: var(--gold);
+  --metal-soft: rgba(197, 163, 104, 0.35);
+  --metal-grad: var(--grad-gold);
+}
+.metal-silver {
+  --metal: var(--platinum);
+  --metal-soft: rgba(191, 193, 197, 0.32);
+  --metal-grad: var(--grad-silver);
+}
+.metal-dot {
+  display: inline-block;
+  flex: none;
+  width: 9px;
+  height: 9px;
+  transform: rotate(45deg);
+  background: var(--metal-grad, var(--grad-gold));
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+.metal-dot--navy {
+  background: linear-gradient(115deg, #142b49, #4a72b3 60%, #0b172d);
+  box-shadow: 0 0 0 1px rgba(120, 150, 200, 0.4);
+}
+.metal-dot--gold {
+  background: var(--grad-gold);
+}
+.metal-dot--silver {
+  background: var(--grad-silver);
+}
+
+/* Illustrations have a see-through backdrop (the surface behind shows through);
+   a soft round fade keeps any leftover glow from ending in a hard edge */
+.art-feather {
+  -webkit-mask-image: radial-gradient(closest-side, #000 62%, transparent 100%);
+  mask-image: radial-gradient(closest-side, #000 62%, transparent 100%);
+}
