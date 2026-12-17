@@ -461,3 +461,10 @@
   color: transparent;
   -webkit-text-stroke: 1px var(--hairline-gold);
 }
+
+/* Illustrations have a see-through backdrop (the surface behind shows through);
+   a soft round fade keeps any leftover glow from ending in a hard edge */
+.art-feather {
+  -webkit-mask-image: radial-gradient(closest-side, #000 62%, transparent 100%);
+  mask-image: radial-gradient(closest-side, #000 62%, transparent 100%);
+}

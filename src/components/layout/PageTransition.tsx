@@ -19,6 +19,42 @@ interface TransitionApi {
   go: (to: string) => void;
 }
 const Ctx = createContext<TransitionApi>({ go: () => {} });
+
+/* Scroll positions per history entry, in sessionStorage so they survive a reload
+   or a trip to another site. React Router keeps each entry's key in history.state.
+   ponytail: a fresh entry's key is 'default', so the path is part of the key too. */
+const scrollKey = () => `scroll:${(history.state as { key?: string } | null)?.key ?? 'default'}:${window.location.pathname}`;
+const readScroll = () => {
+  try {
+    return Number(sessionStorage.getItem(scrollKey())) || 0;
+  } catch {
+    return 0;
+  }
+};
+/* While back/forward restores a page, the browser can clamp the scroll to the new
+   page's height; that scroll must not overwrite the entry's saved value. */
+let holdSave = false;
+let savePending = false;
+const saveScroll = () => {
+  if (holdSave) return;
+  try {
+    sessionStorage.setItem(scrollKey(), String(Math.round(window.scrollY)));
+  } catch {
+    /* storage disabled: nothing to restore later */
+  }
+};
+/** at most one save per frame */
+const onScroll = () => {
+  if (savePending) return;
+  savePending = true;
+  requestAnimationFrame(() => {
+    savePending = false;
+    saveScroll();
+  });
+};
+const onPopState = () => {
+  holdSave = true;
+};
 export const usePageTransition = () => useContext(Ctx);
 
 /**
@@ -78,13 +114,39 @@ export function TransitionProvider({ children }: { children: ReactNode }) {
     [navigate, lenis],
   );
 
-  // after every location change: reset scroll, refresh triggers, reveal
+  // remember where each page was scrolled to; on a reload or a return from another site, go back there
+  useEffect(() => {
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('popstate', onPopState);
+    const nav = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined;
+    const y = readScroll();
+    if (y && (nav?.type === 'reload' || nav?.type === 'back_forward')) {
+      // wait for fonts and pinned sections, which change the page's height
+      document.fonts.ready.then(() =>
+        requestAnimationFrame(() => {
+          ScrollTrigger.refresh();
+          window.scrollTo(0, y);
+        }),
+      );
+    }
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('popstate', onPopState);
+    };
+  }, []);
+
+  // after every location change: reset scroll (or restore it on back/forward), refresh triggers, reveal
   useEffect(() => {
     // (also makes StrictMode's double effect run harmless)
     if (lastKey.current === location.key) return;
     lastKey.current = location.key;
-    if (lenis) lenis.scrollTo(0, { immediate: true, force: true });
-    else window.scrollTo(0, 0);
+    const pop = navType === 'POP';
+    // read now: the new page's first layout can clamp the scroll and overwrite the saved value
+    const restoreY = pop ? readScroll() : 0;
+    if (!pop) {
+      if (lenis) lenis.scrollTo(0, { immediate: true, force: true });
+      else window.scrollTo(0, 0);
+    }
 
     const finish = () => {
       busy.current = false;
@@ -110,8 +172,15 @@ export function TransitionProvider({ children }: { children: ReactNode }) {
       // browser back/forward: a quick fade keeps continuity
       requestAnimationFrame(() => {
         ScrollTrigger.refresh();
+        if (pop) {
+          if (lenis) {
+            lenis.resize(); // the new page's height, or Lenis clamps to the old one
+            lenis.scrollTo(restoreY, { immediate: true, force: true });
+          } else window.scrollTo(0, restoreY);
+        }
+        holdSave = false;
         const main = document.getElementById('main');
-        if (main && navType === 'POP' && !mq('(prefers-reduced-motion: reduce)')) {
+        if (main && pop && !mq('(prefers-reduced-motion: reduce)')) {
           gsap.fromTo(main, { opacity: 0 }, { opacity: 1, duration: 0.5, ease: 'power2.out', clearProps: 'opacity' });
         }
         finish();

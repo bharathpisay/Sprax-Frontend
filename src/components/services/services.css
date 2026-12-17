@@ -3,6 +3,7 @@
    ========================================================================== */
 .svc-index {
   position: relative;
+  scroll-margin-top: var(--header-h);
   padding-block: clamp(28px, 3.5vw, 55px) clamp(48px, 6vw, 90px);
 }
 .svc-index__bar {
@@ -36,9 +37,6 @@
     background-color var(--dur-2) var(--ease-out),
     border-color var(--dur-2) var(--ease-out);
 }
-.svc-filter__btn .t-num {
-  color: var(--fg-3);
-}
 .svc-filter__btn:hover {
   color: var(--fg);
   border-color: var(--hairline-gold);
@@ -48,174 +46,10 @@
   background: var(--champagne);
   border-color: var(--champagne);
 }
-.svc-filter__btn[aria-pressed='true'] .t-num {
-  color: var(--gold-deep);
-}
 
-.svc-rows {
-  border-top: 1px solid var(--hairline-strong);
-}
-.svc-rows__item {
-  position: relative;
-  border-bottom: 1px solid var(--hairline);
-  transition: opacity 0.6s var(--ease-out);
-}
-.svc-rows__item.is-dim {
-  opacity: 0.22;
-}
-.svc-rows__item::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(90deg, var(--metal-soft), transparent 65%);
-  opacity: 0;
-  transform: scaleX(0.4);
-  transform-origin: left center;
-  transition:
-    opacity 0.6s var(--ease-out),
-    transform 0.9s var(--ease-lux);
-  pointer-events: none;
-}
-.svc-rows__item:hover::before,
-.svc-rows__item:focus-within::before {
-  opacity: 0.5;
-  transform: none;
-}
 
-.svc-row {
-  position: relative;
-  display: grid;
-  grid-template-columns: 4.2em minmax(0, 1.25fr) minmax(0, 0.85fr) 48px;
-  align-items: center;
-  gap: clamp(16px, 2.4vw, 40px);
-  padding: clamp(26px, 3vw, 44px) 4px;
-  color: var(--fg);
-}
-.svc-row__num {
-  font-size: 0.82rem;
-  color: var(--metal);
-}
-.svc-row__main {
-  display: grid;
-  gap: 12px;
-}
-.svc-row__pillar {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  font-family: var(--font-mono);
-  font-size: 0.64rem;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--fg-3);
-}
-.svc-row__name {
-  font-size: clamp(1.7rem, 3.3vw, 3.6rem);
-  font-stretch: 112%;
-  font-weight: 330;
-  line-height: 1;
-  letter-spacing: -0.03em;
-  text-wrap: balance;
-  transition:
-    transform 0.8s var(--ease-lux),
-    color 0.4s var(--ease-out);
-}
-.svc-row__short {
-  font-size: 0.98rem;
-  line-height: 1.6;
-  color: var(--fg-3);
-  transition: color 0.4s var(--ease-out);
-}
-.svc-row__arrow {
-  justify-self: end;
-  display: grid;
-  place-items: center;
-  width: 48px;
-  height: 48px;
-  border: 1px solid var(--hairline-strong);
-  color: var(--fg-2);
-  transition:
-    color 0.4s var(--ease-out),
-    border-color 0.4s var(--ease-out),
-    background-color 0.4s var(--ease-out);
-}
-.svc-row__arrow svg {
-  width: 20px;
-  transition: transform 0.6s var(--ease-lux);
-}
-.svc-row:hover .svc-row__name,
-.svc-row:focus-visible .svc-row__name {
-  transform: translateX(14px);
-  color: var(--champagne);
-}
-.svc-row:hover .svc-row__short,
-.svc-row:focus-visible .svc-row__short {
-  color: var(--fg-2);
-}
-.svc-row:hover .svc-row__arrow,
-.svc-row:focus-visible .svc-row__arrow {
-  color: var(--void);
-  background: var(--gold);
-  border-color: var(--gold);
-}
-.svc-row:hover .svc-row__arrow svg {
-  transform: translateX(3px);
-}
 
-/* trailing sculpture (fine pointers only) */
-.svc-preview {
-  position: fixed;
-  left: 0;
-  top: 0;
-  z-index: 3;
-  width: 0;
-  height: 0;
-  pointer-events: none;
-}
-.svc-preview__inner {
-  position: absolute;
-  left: 40px;
-  top: -170px;
-  width: 340px;
-  height: 340px;
-  opacity: 0;
-  transform: scale(0.7) rotate(-6deg);
-  transition:
-    opacity 0.45s var(--ease-out),
-    transform 0.8s var(--ease-lux);
-}
-.svc-preview.is-on .svc-preview__inner {
-  opacity: 1;
-  transform: none;
-}
-.svc-preview__canvas {
-  width: 100%;
-  height: 100%;
-}
-.svc-preview__label {
-  position: absolute;
-  left: 50%;
-  bottom: 6px;
-  translate: -50% 0;
-  font-size: 0.7rem;
-  color: var(--gold);
-}
 
-@media (max-width: 1080px) {
-  .svc-row {
-    grid-template-columns: 3em minmax(0, 1fr) 44px;
-  }
-  .svc-row__short {
-    grid-column: 2;
-    grid-row: 2;
-  }
-  .svc-row__arrow {
-    grid-column: 3;
-    grid-row: 1;
-    width: 44px;
-    height: 44px;
-  }
-}
 
 /* ---- engagement models teaser ---------------------------------------------- */
 .svc-models__grid {
@@ -232,10 +66,6 @@
 .svc-model + .svc-model {
   padding-left: clamp(20px, 2.4vw, 40px);
   border-left: 1px solid var(--hairline);
-}
-.svc-model__num {
-  font-size: 0.78rem;
-  color: var(--gold);
 }
 .svc-model__title {
   font-size: clamp(1.6rem, 2.4vw, 2.5rem);

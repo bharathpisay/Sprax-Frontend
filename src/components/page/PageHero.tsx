@@ -6,7 +6,7 @@ interface Props {
   eyebrow: string;
   title: string;
   lead?: ReactNode;
-  /** small mono index shown top-right, e.g. "02 — About" */
+  /** small mono index shown top-right, e.g. "Company" */
   index?: string;
   art?: ReactNode;
   children?: ReactNode;

@@ -28,7 +28,6 @@ export function Commitments({ link = { to: '/approach', label: 'How we work' } }
         <ol className="commit__list" role="list">
           {COMMITMENTS.map((c, i) => (
             <li key={c} className="commit__item" data-reveal="wipe" style={{ ['--d' as string]: `${i * 110}ms` }}>
-              <span className="commit__num t-num">0{i + 1}</span>
               <span className="commit__text">{c}</span>
               <span className="commit__mark" aria-hidden="true" />
             </li>

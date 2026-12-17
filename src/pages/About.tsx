@@ -5,7 +5,7 @@ import { ClosingCta } from '../components/home/ClosingCta';
 import { SplitText } from '../components/ui/SplitText';
 import { Pending } from '../components/ui/Pending';
 import { visibleFacts } from '../content/facts';
-import { COMPANY, SHOW_PENDING_MARKERS } from '../content/company';
+import { COMPANY } from '../content/company';
 import { VALUES } from '../content/approach';
 import '../components/about/about.css';
 
@@ -86,7 +86,6 @@ export function About() {
           <ol className="values__list" role="list">
             {VALUES.map((v, i) => (
               <li key={v.title} className="values__row" data-reveal="up" style={{ ['--d' as string]: `${i * 90}ms` }}>
-                <span className="values__num t-num">0{i + 1}</span>
                 <h3 className="values__word">{v.title}</h3>
                 <p className="values__text">{v.text}</p>
                 <span className="values__line" aria-hidden="true" />
@@ -106,7 +105,6 @@ export function About() {
             <SplitText as="h2" id="record-title" className="t-h2" text="Only facts the company has *confirmed.*" />
             <p className="t-body" data-reveal="up" style={{ ['--d' as string]: '160ms' }}>
               We publish nothing we cannot stand behind.
-              {SHOW_PENDING_MARKERS && ' Details marked “to be confirmed” are awaiting confirmation from SPRAX GLOBAL and will appear here once verified.'}
             </p>
           </div>
           <dl className="record" data-reveal="up" style={{ ['--d' as string]: '120ms' }}>

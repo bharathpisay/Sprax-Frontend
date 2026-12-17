@@ -34,7 +34,7 @@ export function NotFound() {
           <Button to="/" variant="solid">
             Return home
           </Button>
-          <ArrowLink to="/services">Explore the nine services</ArrowLink>
+          <ArrowLink to="/services">Explore our services</ArrowLink>
           <ArrowLink to="/contact">Make an enquiry</ArrowLink>
         </div>
       </div>

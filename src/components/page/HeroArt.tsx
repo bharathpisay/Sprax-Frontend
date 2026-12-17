@@ -1,7 +1,5 @@
 import { useEffect, useState } from 'react';
 import { EmblemFallback } from '../hero/EmblemFallback';
-import { RibbonCanvas } from '../ribbon/RibbonCanvas';
-import { SERVICES } from '../../content/services';
 import { METHOD } from '../../content/approach';
 import { mq } from '../../lib/device';
 
@@ -16,28 +14,34 @@ export function AboutEmblem() {
   );
 }
 
-/** Services: one ribbon that folds itself through all nine services in turn. */
-export function ServicesReel() {
+export interface ReelItem {
+  slug: string;
+  name: string;
+  art?: string;
+}
+
+/** Services and Products: their illustrations, cross-fading from one to the next. */
+export function ArtReel({ items }: { items: ReelItem[] }) {
   const [i, setI] = useState(0);
   const [paused, setPaused] = useState(false);
   useEffect(() => {
     if (paused || mq('(prefers-reduced-motion: reduce)')) return;
-    const t = window.setTimeout(() => setI((x) => (x + 1) % SERVICES.length), 3400);
+    const t = window.setTimeout(() => setI((x) => (x + 1) % items.length), 3400);
     return () => window.clearTimeout(t);
-  }, [i, paused]);
-  const s = SERVICES[i];
+  }, [i, paused, items.length]);
+  const s = items[i];
   return (
     <div className="reel" aria-hidden="true" onPointerEnter={() => setPaused(true)} onPointerLeave={() => setPaused(false)}>
-      <RibbonCanvas form={s.form} className="reel__canvas" fill={0.44} influence={0.9} />
-      <span className="reel__plinth" />
+      {items.map((x, k) => (
+        <img key={x.slug} className={`reel__img art-feather${k === i ? ' is-on' : ''}`} src={x.art} alt="" width={690} height={690} decoding="async" />
+      ))}
       <span className="reel__caption">
-        <span className="t-num">{s.number}</span>
         <span className="reel__caption-text" key={s.slug}>
           {s.name}
         </span>
       </span>
       <span className="reel__ticks">
-        {SERVICES.map((x, k) => (
+        {items.map((x, k) => (
           <span key={x.slug} className={`reel__tick${k === i ? ' is-on' : ''}`} />
         ))}
       </span>

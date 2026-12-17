@@ -43,13 +43,7 @@
 }
 .contact__next li {
   display: grid;
-  grid-template-columns: 2.6em 1fr;
   gap: 10px;
-}
-.contact__next-num {
-  padding-top: 0.3em;
-  font-size: 0.72rem;
-  color: var(--gold);
 }
 .contact__next-title {
   font-size: 1.1rem;
@@ -214,10 +208,6 @@ textarea.enq-field__input {
   margin: 0;
   cursor: pointer;
 }
-.enq-chip__num {
-  font-size: 0.68rem;
-  color: var(--fg-3);
-}
 .enq-chip:hover {
   color: var(--fg);
   border-color: var(--hairline-gold);
@@ -226,9 +216,6 @@ textarea.enq-field__input {
   color: var(--void);
   background: var(--champagne);
   border-color: var(--champagne);
-}
-.enq-chip.is-on .enq-chip__num {
-  color: var(--gold-deep);
 }
 .enq-chip:has(input:focus-visible) {
   outline: 2px solid var(--gold);

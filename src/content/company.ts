@@ -7,7 +7,7 @@
  * Set SHOW_PENDING_MARKERS to false to hide those markers for a launch build.
  */
 
-export const SHOW_PENDING_MARKERS = true;
+export const SHOW_PENDING_MARKERS = false;
 
 export const COMPANY = {
   name: 'SPRAX GLOBAL',

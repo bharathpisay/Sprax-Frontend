@@ -16,16 +16,62 @@
 .cta__art {
   position: absolute;
   z-index: -1;
-  right: -8vw;
+  right: clamp(16px, 4vw, 90px);
   top: 50%;
-  width: min(74vw, 1100px);
+  width: min(34vw, 600px);
   aspect-ratio: 1;
   translate: 0 -50%;
-  opacity: 0.95;
+  perspective: 1400px;
 }
-.cta__canvas {
+.cta__float {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  animation: cta-float 7s var(--ease-in-out) infinite alternate;
+}
+@keyframes cta-float {
+  from {
+    transform: translateY(-8px) rotateY(-4deg);
+  }
+  to {
+    transform: translateY(10px) rotateY(4deg);
+  }
+}
+.cta__img {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
+  will-change: transform, opacity;
+}
+.cta__sweep {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 38%, rgba(243, 224, 190, 0.35) 50%, transparent 62%) no-repeat;
+  background-size: 260% 100%;
+  -webkit-mask: var(--art-mask) center / contain no-repeat;
+  mask: var(--art-mask) center / contain no-repeat;
+  animation: cta-sweep 6.5s var(--ease-in-out) infinite;
+  pointer-events: none;
+}
+@keyframes cta-sweep {
+  0%,
+  35% {
+    background-position: 120% 0;
+  }
+  80%,
+  100% {
+    background-position: -20% 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cta__float,
+  .cta__sweep {
+    animation: none;
+  }
+  .cta__sweep {
+    display: none;
+  }
 }
 .cta__inner {
   display: grid;
@@ -48,9 +94,15 @@
 
 @media (max-width: 899px) {
   .cta__art {
-    right: -30vw;
-    top: 24%;
-    width: 120vw;
-    opacity: 0.45;
+    right: -10vw;
+    top: 30%;
+    width: 56vw;
+    opacity: 0.28;
+  }
+}
+@media (max-width: 600px) {
+  /* phones: the text needs the whole width, and the footer logo follows right below */
+  .cta__art {
+    display: none;
   }
 }

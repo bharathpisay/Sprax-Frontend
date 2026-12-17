@@ -18,7 +18,7 @@ const STATIC: Record<string, PageMeta> = {
   '/': {
     title: `${BRAND} — Built on vision. Driven by value.`,
     description:
-      'SPRAX GLOBAL: nine services across operations, strategy and technology, and eleven products of its own, from blockchain and digital assets to chat, commerce and media.',
+      'SPRAX GLOBAL: services across operations, strategy and technology, and products of its own, from blockchain and digital assets to chat, commerce and media.',
   },
   '/about': {
     title: `About — ${BRAND}`,
@@ -28,7 +28,7 @@ const STATIC: Record<string, PageMeta> = {
   '/services': {
     title: `Services — ${BRAND}`,
     description:
-      'Nine services across Operations & Care, Strategy & Studies and Technology — from care centres and call centres to IT, software, marketing and administrative consultancy.',
+      'Services across Operations & Care, Strategy & Studies and Technology — from care centres and call centres to IT, software, marketing and administrative consultancy.',
   },
   '/products': {
     title: `Products — ${BRAND}`,

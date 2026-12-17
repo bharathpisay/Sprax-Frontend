@@ -1,0 +1,292 @@
+/* ==========================================================================
+   Products — three gold-metal frames at a time, thumbnails below
+   ========================================================================== */
+.sg {
+  position: relative;
+  padding-top: clamp(55px, 7vw, 110px);
+}
+
+.sg__head {
+  display: grid;
+  gap: 28px;
+  margin-bottom: clamp(36px, 4.5vw, 64px);
+}
+.sg__title {
+  max-width: 13em;
+}
+.sg__lead {
+  max-width: 34em;
+}
+
+.ps {
+  --gap: 24px; /* read by the drag code too */
+  /* three cards across the content width */
+  --w: calc((min(100vw, var(--max)) - 2 * var(--gutter) - 2 * var(--gap)) / 3);
+  --ease: cubic-bezier(0.65, 0, 0.2, 1);
+  outline: none;
+}
+.ps:focus-visible {
+  outline: 1px solid var(--gold);
+  outline-offset: 6px;
+}
+
+/* ---- stage: every slide sits at its offset from the active one ---------------- */
+.sg .ps__stage {
+  position: relative;
+  height: clamp(560px, 70svh, 760px);
+  overflow: hidden;
+  touch-action: pan-y;
+  user-select: none;
+}
+
+.ps-slide {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: var(--w);
+  margin-left: calc(var(--w) / -2);
+  padding: 2px; /* hairline gold frame */
+  border-radius: 18px;
+  /* brushed champagne gold */
+  background:
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.05) 0 1px, transparent 1px 3px),
+    linear-gradient(135deg, #644420 0%, #cba873 22%, #f3e0be 38%, #a8844e 55%, #e2c391 74%, #826035 100%);
+  box-shadow:
+    0 40px 80px -30px rgba(0, 0, 0, 0.85),
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.35);
+  transform: translateX(calc(var(--o) * (var(--w) + var(--gap)) + var(--drag, 0px))) scale(0.94);
+  filter: brightness(0.35) saturate(0.8);
+  visibility: hidden;
+  cursor: pointer;
+  transition:
+    transform 0.85s var(--ease),
+    filter 0.85s var(--ease),
+    visibility 0s 0.85s;
+}
+/* the active card and its neighbours are in view, the next ones glimpsed; the rest wait out of sight */
+.ps-slide.is-near {
+  visibility: visible;
+  transition:
+    transform 0.85s var(--ease),
+    filter 0.85s var(--ease),
+    visibility 0s;
+}
+.ps-slide.is-side {
+  filter: brightness(0.82);
+}
+.ps-slide.is-active {
+  transform: translateX(calc(var(--o) * (var(--w) + var(--gap)) + var(--drag, 0px)));
+  filter: none;
+  cursor: auto;
+}
+.ps-slide:not(.is-side) > * {
+  pointer-events: none;
+}
+.ps.is-dragging .ps-slide {
+  transition: none;
+}
+
+.ps-panel {
+  position: relative;
+  display: grid;
+  grid-template-rows: minmax(0, 0.9fr) minmax(0, 1fr);
+  gap: 18px;
+  height: 100%;
+  padding: clamp(20px, 2.2vw, 32px);
+  overflow: hidden;
+  border-radius: 16px;
+  background:
+    radial-gradient(70% 45% at 50% 30%, rgba(203, 168, 115, 0.13), transparent 70%),
+    linear-gradient(160deg, #0e1828 0%, #070d18 100%);
+  box-shadow:
+    inset 0 0 0 1px rgba(0, 0, 0, 0.55),
+    inset 0 3px 14px rgba(0, 0, 0, 0.6);
+}
+
+/* ---- copy ------------------------------------------------------------------- */
+.ps-copy {
+  display: grid;
+  grid-template-rows: auto auto auto 1fr;
+  gap: 14px;
+  justify-items: start;
+  min-height: 0;
+  transform: translateX(calc(var(--drag, 0px) * 0.04));
+  transition: transform 0.85s var(--ease);
+}
+.ps.is-dragging .ps-copy,
+.ps.is-dragging .ps-art {
+  transition: none;
+}
+.ps-name {
+  font-size: clamp(1.6rem, 2.3vw, 2.5rem);
+  font-stretch: 112%;
+  font-weight: 350;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+.ps-short {
+  font-size: clamp(0.94rem, 1vw, 1.04rem);
+  line-height: 1.6;
+  color: var(--fg-2);
+}
+.ps-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.ps-tags li {
+  padding: 6px 12px;
+  border: 1px solid rgba(203, 168, 115, 0.32);
+  border-radius: 999px;
+  font-size: 0.76rem;
+  color: var(--fg-2);
+}
+.ps-link {
+  align-self: end;
+}
+
+/* ---- illustration: travels further than the frame (parallax) and lifts on hover -- */
+.ps-art {
+  position: relative;
+  order: -1;
+  min-height: 0;
+  transform: translateX(calc(var(--o) * -6% + var(--drag, 0px) * -0.12));
+  transition: transform 0.85s var(--ease);
+}
+.ps-art img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition:
+    transform 0.6s var(--ease-out),
+    filter 0.6s var(--ease-out);
+}
+.ps-slide.is-side .ps-panel:hover .ps-art img {
+  transform: translateY(-16px) scale(1.03);
+  filter: drop-shadow(0 26px 30px rgba(203, 168, 115, 0.22));
+}
+
+/* ---- thumbnails ------------------------------------------------------------- */
+.ps-thumbs {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 24px;
+  padding: 4px var(--gutter);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.ps-thumbs::-webkit-scrollbar {
+  display: none;
+}
+.ps-thumb {
+  position: relative;
+  flex: none;
+  width: 66px;
+  height: 66px;
+  padding: 6px;
+  overflow: hidden;
+  border: 1px solid var(--hairline-strong);
+  border-radius: 14px;
+  background: rgba(10, 19, 34, 0.7);
+  opacity: 0.6;
+  transition:
+    border-color var(--dur-2) var(--ease-out),
+    opacity var(--dur-2) var(--ease-out);
+}
+.ps-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.ps-thumb:hover {
+  opacity: 1;
+}
+.ps-thumb.is-current {
+  border-color: var(--gold);
+  opacity: 1;
+}
+.ps-thumb:focus-visible {
+  outline: 1px solid var(--gold);
+  outline-offset: 3px;
+}
+.ps-thumb__timer {
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  bottom: 5px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--grad-gold);
+  transform-origin: left center;
+  animation: ps-timer 3s linear forwards;
+}
+.ps.is-paused .ps-thumb__timer,
+.ps:focus-visible .ps-thumb__timer,
+.ps:has(:focus-visible) .ps-thumb__timer {
+  animation-play-state: paused;
+}
+@keyframes ps-timer {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* ---- phones: illustration over text, a narrower frame ----------------------------- */
+@media (max-width: 760px) {
+  .ps {
+    --gap: 14px;
+    --w: 84vw;
+  }
+  /* one card at a time: the neighbours are only glimpsed */
+  .ps-slide.is-side:not(.is-active) {
+    filter: brightness(0.4) saturate(0.8);
+  }
+  .ps-slide:not(.is-active) > * {
+    pointer-events: none;
+  }
+  .sg .ps__stage {
+    height: 640px;
+  }
+  .ps-slide {
+    padding: 2px;
+    border-radius: 16px;
+  }
+  .ps-panel {
+    grid-template-rows: 220px auto;
+    padding: 22px 20px;
+    border-radius: 14px;
+  }
+  .ps-name {
+    font-size: 2rem;
+  }
+  .ps-thumbs {
+    justify-content: flex-start;
+  }
+  .ps-thumb {
+    width: 56px;
+    height: 56px;
+  }
+}
+
+/* reduced motion: no autoplay and no sliding */
+@media (prefers-reduced-motion: reduce) {
+  .ps-thumb__timer {
+    animation: none;
+  }
+  .ps-slide,
+  .ps-slide.is-near,
+  .ps-copy,
+  .ps-art,
+  .ps-art img {
+    transition: none;
+  }
+}

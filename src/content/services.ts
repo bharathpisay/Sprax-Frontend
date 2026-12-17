@@ -1,5 +1,5 @@
 /**
- * The nine official SPRAX GLOBAL services — names and order exactly as supplied.
+ * The official SPRAX GLOBAL services — names and order exactly as supplied.
  * Descriptive copy is DRAFT marketing content for client review: it describes
  * scope and intent only and makes no claims about history, clients or results.
  */

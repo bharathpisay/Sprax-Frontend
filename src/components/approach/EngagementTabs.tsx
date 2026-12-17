@@ -56,7 +56,6 @@ export function EngagementTabs() {
                 className={`eng__tab${i === active ? ' is-active' : ''}`}
                 onClick={() => setActive(i)}
               >
-                <span className="t-num eng__tab-num">0{i + 1}</span>
                 <span className="eng__tab-title">{t.title}</span>
                 <span className="eng__tab-bar" aria-hidden="true" />
               </button>
@@ -84,7 +83,6 @@ export function EngagementTabs() {
                       return (
                         <li key={slug}>
                           <TLink to={servicePath(s)}>
-                            <span className="t-num">{s.number}</span>
                             {s.name}
                           </TLink>
                         </li>

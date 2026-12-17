@@ -1,0 +1,181 @@
+/* ==========================================================================
+   Offer carousel — a sideways row of linked cards with edge arrows
+   ========================================================================== */
+.oc {
+  position: relative;
+}
+
+.oc .oc__row {
+  display: flex;
+  gap: 24px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--gutter);
+  padding: 12px var(--gutter) 20px;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+}
+.oc__row::-webkit-scrollbar {
+  display: none;
+}
+
+.oc__item {
+  flex: none;
+  scroll-snap-align: start;
+}
+
+/* ---- card ----------------------------------------------------------------- */
+.oc-card {
+  position: relative;
+  display: grid;
+  grid-template-rows: minmax(0, 0.8fr) minmax(0, 1fr);
+  width: 300px;
+  height: 400px;
+  overflow: hidden;
+  border: 1px solid rgba(203, 168, 115, 0.22);
+  border-radius: 18px;
+  background: #0a1322;
+  color: inherit;
+  text-decoration: none;
+  transition:
+    transform 0.45s cubic-bezier(0.3, 1.4, 0.5, 1),
+    border-color var(--dur-2) var(--ease-out),
+    box-shadow 0.45s var(--ease-out);
+}
+.oc-card:hover {
+  transform: translateY(-8px);
+  border-color: rgba(203, 168, 115, 0.5);
+  box-shadow: 0 24px 50px -24px rgba(0, 0, 0, 0.8);
+}
+.oc-card:focus-visible {
+  outline: 1px solid var(--gold);
+  outline-offset: 4px;
+}
+
+.oc-card__media {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(60% 70% at 50% 55%, rgba(203, 168, 115, 0.12), transparent 70%),
+    linear-gradient(180deg, #0e1828, #0a1322);
+}
+.oc-card__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: 6px;
+  transition: transform 0.5s var(--ease-out);
+}
+.oc-card:hover .oc-card__img {
+  transform: scale(1.1);
+}
+
+.oc-card__body {
+  display: grid;
+  align-content: start;
+  gap: 10px;
+  padding: 20px 22px;
+  border-top: 1px solid var(--hairline);
+}
+.oc-card__tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--fg-3);
+}
+.oc-card__title {
+  font-size: 1.3rem;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+.oc-card__desc {
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: var(--fg-2);
+}
+
+/* ---- arrows: always on screen, over the row's edges --------------------------- */
+.oc__btn {
+  position: absolute;
+  top: 50%;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  translate: 0 -50%;
+  border: 1px solid var(--hairline-strong);
+  border-radius: 50%;
+  color: var(--fg);
+  background: rgba(6, 12, 25, 0.6);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition:
+    border-color var(--dur-2) var(--ease-out),
+    color var(--dur-2) var(--ease-out),
+    opacity var(--dur-2) var(--ease-out);
+}
+.oc__btn--prev {
+  left: max(8px, calc(var(--gutter) - 23px));
+}
+.oc__btn--next {
+  right: max(8px, calc(var(--gutter) - 23px));
+}
+.oc__btn svg {
+  width: 20px;
+  height: 20px;
+}
+.oc__btn:hover:not(:disabled) {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+.oc__btn:focus-visible {
+  outline: 1px solid var(--gold);
+  outline-offset: 3px;
+}
+.oc__btn:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+/* small screens: arrows sit in a row under the cards, clear of the text */
+@media (max-width: 600px) {
+  .oc {
+    padding-bottom: 58px;
+  }
+  .oc-card {
+    width: 78vw;
+    max-width: 300px;
+  }
+  .oc__btn {
+    top: auto;
+    bottom: 0;
+    translate: none;
+  }
+  .oc__btn--prev {
+    left: auto;
+    right: calc(var(--gutter) + 56px);
+  }
+  .oc__btn--next {
+    right: var(--gutter);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .oc-card,
+  .oc-card__img {
+    transition: none;
+  }
+  .oc-card:hover,
+  .oc-card:hover .oc-card__img {
+    transform: none;
+  }
+}

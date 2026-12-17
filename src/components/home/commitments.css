@@ -41,15 +41,11 @@
 .commit__item {
   position: relative;
   display: grid;
-  grid-template-columns: 3.4em 1fr auto;
+  grid-template-columns: 1fr auto;
   align-items: center;
   gap: 18px;
   padding: clamp(24px, 3vw, 40px) 0;
   border-bottom: 1px solid var(--hairline-strong);
-}
-.commit__num {
-  font-size: 0.78rem;
-  color: var(--accent-text);
 }
 .commit__text {
   font-size: clamp(1.45rem, 2.6vw, 2.75rem);

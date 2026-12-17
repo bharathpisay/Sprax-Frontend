@@ -1,5 +1,5 @@
-import { useEffect } from 'react';
-import { useLocation } from 'react-router';
+import { useEffect, useRef } from 'react';
+import { useLocation, useNavigationType } from 'react-router';
 
 const SELECTOR = '[data-reveal]:not(.is-in), [data-split]:not(.is-in)';
 
@@ -8,7 +8,9 @@ const SELECTOR = '[data-reveal]:not(.is-in), [data-split]:not(.is-in)';
  * A MutationObserver picks up elements added by route changes or lazy UI.
  */
 export function RevealManager() {
-  const { pathname } = useLocation();
+  const { key } = useLocation();
+  const navType = useNavigationType();
+  const firstLoad = useRef(true);
 
   useEffect(() => {
     const html = document.documentElement;
@@ -41,15 +43,22 @@ export function RevealManager() {
     };
   }, []);
 
-  // a hash in the URL should land on its target once the page is laid out
+  // a hash in the URL should land on its target once the page is laid out,
+  // except on back/forward or reload, where the saved scroll position wins
   useEffect(() => {
+    const first = firstLoad.current;
+    firstLoad.current = false;
     if (!window.location.hash) return;
+    if (first) {
+      const nav = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined;
+      if (nav?.type === 'reload' || nav?.type === 'back_forward') return;
+    } else if (navType === 'POP') return;
     const t = window.setTimeout(() => {
       const el = document.getElementById(decodeURIComponent(window.location.hash.slice(1)));
       el?.scrollIntoView({ block: 'start' });
     }, 900);
     return () => window.clearTimeout(t);
-  }, [pathname]);
+  }, [key, navType]);
 
   return null;
 }

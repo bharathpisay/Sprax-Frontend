@@ -13,7 +13,7 @@ const menuFacts = visibleFacts(contactFacts(['email']));
 
 /** the expandable lists under Services and Products */
 const SUBLISTS: Record<MegaKey, { what: string; items: { slug: string; number: string; name: string; to: string }[] }> = {
-  services: { what: 'the nine services', items: SERVICES.map((s) => ({ ...s, to: servicePath(s) })) },
+  services: { what: 'the services', items: SERVICES.map((s) => ({ ...s, to: servicePath(s) })) },
   products: { what: 'the products', items: PRODUCTS.map((p) => ({ ...p, to: productPath(p) })) },
 };
 
@@ -83,7 +83,7 @@ export function MobileMenu({ open, onClose, lenisStop, lenisStart }: Props) {
           <ul role="list" className="mobile-menu__list">
             <li style={{ ['--i' as string]: 0 }}>
               <TLink to="/" className="mobile-menu__link" aria-current={location.pathname === '/' ? 'page' : undefined}>
-                <span className="mobile-menu__num">00</span>Home
+                Home
               </TLink>
             </li>
             {NAV.map((item, idx) => (
@@ -92,7 +92,6 @@ export function MobileMenu({ open, onClose, lenisStop, lenisStart }: Props) {
                   <>
                     <div className="mobile-menu__row">
                       <TLink to={item.to} className="mobile-menu__link" aria-current={location.pathname === item.to ? 'page' : undefined}>
-                        <span className="mobile-menu__num">0{idx + 1}</span>
                         {item.label}
                       </TLink>
                       <button
@@ -116,7 +115,6 @@ export function MobileMenu({ open, onClose, lenisStop, lenisStart }: Props) {
                         {SUBLISTS[item.mega].items.map((s) => (
                           <li key={s.slug}>
                             <TLink to={s.to} className="mobile-menu__service">
-                              <span className="t-num">{s.number}</span>
                               {s.name}
                             </TLink>
                           </li>
@@ -126,7 +124,6 @@ export function MobileMenu({ open, onClose, lenisStop, lenisStart }: Props) {
                   </>
                 ) : (
                   <TLink to={item.to} className="mobile-menu__link" aria-current={location.pathname.startsWith(item.to) ? 'page' : undefined}>
-                    <span className="mobile-menu__num">0{idx + 1}</span>
                     {item.label}
                   </TLink>
                 )}

@@ -1,18 +1,21 @@
 import { PageHero } from '../components/page/PageHero';
+import { ArtReel } from '../components/page/HeroArt';
 import { ClosingCta } from '../components/home/ClosingCta';
 import { TLink } from '../components/layout/PageTransition';
-import { Pending } from '../components/ui/Pending';
-import { DIGITAL_ASSET_NOTICE, PRODUCT_GROUP_ORDER, PRODUCT_GROUPS, productPath, productsInGroup } from '../content/products';
+import { DIGITAL_ASSET_NOTICE, PRODUCT_GROUP_ORDER, PRODUCT_GROUPS, PRODUCTS, productPath, productsInGroup } from '../content/products';
+import { productArt } from '../content/product-art';
 import '../components/products/products.css';
+
+const PRODUCT_REEL = PRODUCTS.map((p) => ({ slug: p.slug, name: p.name, art: productArt(p.slug) }));
 
 export function Products() {
   return (
     <>
       <PageHero
         eyebrow="Products"
-        index="11 products · 03 groups"
+        index="Digital Assets · Community · Commerce"
         title="Products of our *own.*"
-        compact
+        art={<ArtReel items={PRODUCT_REEL} />}
         lead={<p>These are SPRAX GLOBAL’s own products, in three groups, each with a page on what it does and who it is for.</p>}
       />
 
@@ -33,11 +36,13 @@ export function Products() {
                 {products.map((p, i) => (
                   <li key={p.slug} data-reveal="up" style={{ ['--d' as string]: `${(i % 3) * 90}ms` }}>
                     <TLink to={productPath(p)} className="prd-card" data-cursor="View">
-                      <span className="t-num prd-card__num">{p.number}</span>
+                      {productArt(p.slug) && (
+                        <img className="prd-card__img art-feather" src={productArt(p.slug)} alt="" width={690} height={690} loading="lazy" decoding="async" />
+                      )}
                       <span className="prd-card__name">{p.name}</span>
                       <span className="prd-card__short">{p.short}</span>
                       <span className="prd-card__foot">
-                        {p.status ? <span className="chip">{p.status}</span> : <Pending label="Status to be confirmed" />}
+                        {p.status ? <span className="chip">{p.status}</span> : null}
                         <svg className="prd-card__arrow" viewBox="0 0 22 10" fill="none" stroke="currentColor" strokeWidth="1.2" aria-hidden="true">
                           <path d="M0 5h20M16 1l4 4-4 4" />
                         </svg>

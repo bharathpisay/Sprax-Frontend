@@ -1,24 +1,27 @@
 .orbit__grid {
   display: grid;
+  gap: clamp(32px, 4vw, 72px);
+}
+/* stage + text, pinned together on desktop */
+.orbit__pin {
+  display: grid;
   grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.65fr);
-  grid-template-areas:
-    'intro intro'
-    'stage panel';
   gap: clamp(32px, 4vw, 72px) clamp(32px, 5vw, 96px);
   align-items: center;
 }
 .orbit__intro {
-  grid-area: intro;
   display: grid;
   gap: 26px;
   max-width: 1000px;
 }
 
 .orbit__stage {
-  grid-area: stage;
   position: relative;
   aspect-ratio: 1000 / 700;
   width: 100%;
+  /* never taller than the screen below the header, so the pinned orbit fits */
+  max-width: calc((100svh - 140px) * 10 / 7);
+  justify-self: center;
 }
 .orbit__svg {
   position: absolute;
@@ -94,20 +97,12 @@
 .orbit__tab.is-top {
   translate: -50% calc(-100% - 18px);
 }
-.orbit__tab .t-num {
-  font-size: 0.68rem;
-  color: var(--fg-3);
-}
 .orbit__tab:hover,
 .orbit__tab.is-active {
   color: var(--fg);
 }
-.orbit__tab.is-active .t-num {
-  color: var(--gold);
-}
 
 .orbit__panel {
-  grid-area: panel;
   display: grid;
   gap: 26px;
   align-content: center;
@@ -143,12 +138,11 @@
   max-width: 28rem;
 }
 @media (max-width: 999px) {
-  .orbit__grid {
+  .orbit__pin {
     grid-template-columns: 1fr;
-    grid-template-areas:
-      'intro'
-      'stage'
-      'panel';
+  }
+  .orbit__stage {
+    max-width: none;
   }
   .orbit__panel {
     min-height: 0;
@@ -159,9 +153,6 @@
     padding: 8px 6px;
     font-size: 0.78rem;
     gap: 6px;
-  }
-  .orbit__tab .t-num {
-    display: none;
   }
 }
 @media (prefers-reduced-motion: reduce) {

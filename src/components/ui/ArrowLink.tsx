@@ -6,6 +6,7 @@ interface Props {
   children: ReactNode;
   className?: string;
   'aria-label'?: string;
+  tabIndex?: number;
 }
 
 const isExternal = (to: string) => /^(https?:|mailto:|tel:)/.test(to);

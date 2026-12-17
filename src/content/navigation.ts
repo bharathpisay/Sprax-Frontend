@@ -1,6 +1,6 @@
 export const NAV = [
-  { label: 'Services', to: '/services', mega: 'services' },
   { label: 'Products', to: '/products', mega: 'products' },
+  { label: 'Services', to: '/services', mega: 'services' },
   { label: 'Approach', to: '/approach' },
   { label: 'About', to: '/about' },
   { label: 'Contact', to: '/contact' },

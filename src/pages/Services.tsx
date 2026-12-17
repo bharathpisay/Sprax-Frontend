@@ -1,53 +1,37 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
+import { useSearchParams } from 'react-router';
 import { PageHero } from '../components/page/PageHero';
-import { ServicesReel } from '../components/page/HeroArt';
+import { ArtReel } from '../components/page/HeroArt';
+import { serviceArt } from '../content/service-art';
 import { ClosingCta } from '../components/home/ClosingCta';
-import { RibbonCanvas } from '../components/ribbon/RibbonCanvas';
 import { TLink } from '../components/layout/PageTransition';
 import { ArrowLink } from '../components/ui/ArrowLink';
 import { SplitText } from '../components/ui/SplitText';
-import { gsap } from '../lib/gsap';
-import { useFinePointer, useMounted, useReducedMotion } from '../lib/hooks';
-import { PILLARS, SERVICES, servicePath, servicesInPillar, type PillarId, type Service } from '../content/services';
+import { PILLARS, SERVICES, servicePath, servicesInPillar, type PillarId } from '../content/services';
 import { ENGAGEMENT_MODELS } from '../content/approach';
+// the service cards share the Products page's group and card styles
+import '../components/products/products.css';
 import '../components/services/services.css';
 
 const ORDER: PillarId[] = ['operations', 'strategy', 'technology'];
+const SERVICE_REEL = SERVICES.map((s) => ({ slug: s.slug, name: s.name, art: serviceArt(s.slug) }));
 
 export function Services() {
   const [focus, setFocus] = useState<PillarId | 'all'>('all');
-  const [hover, setHover] = useState<Service | null>(null);
-  const [inList, setInList] = useState(false);
-  const previewRef = useRef<HTMLDivElement>(null);
-  const fine = useFinePointer();
-  const reduced = useReducedMotion();
-  const mounted = useMounted();
-  const showPreview = mounted && fine && !reduced;
-
-  // the sculpture trails the cursor across the list
+  // ?focus=<discipline> (from the footer) highlights it; read after mount so the prerendered markup still matches
+  const [params] = useSearchParams();
   useEffect(() => {
-    const el = previewRef.current;
-    if (!showPreview || !el) return;
-    const xTo = gsap.quickTo(el, 'x', { duration: 0.8, ease: 'power3' });
-    const yTo = gsap.quickTo(el, 'y', { duration: 0.8, ease: 'power3' });
-    const move = (e: PointerEvent) => {
-      xTo(e.clientX);
-      yTo(e.clientY);
-    };
-    window.addEventListener('pointermove', move, { passive: true });
-    return () => {
-      window.removeEventListener('pointermove', move);
-      gsap.killTweensOf(el);
-    };
-  }, [showPreview]);
-
+    // a URL without ?focus (or with an unknown one) shows every discipline again
+    const f = params.get('focus');
+    setFocus(f && Object.hasOwn(PILLARS, f) ? (f as PillarId) : 'all');
+  }, [params]);
   return (
     <>
       <PageHero
         eyebrow="Services"
-        index="09 services · 03 disciplines"
-        title="Nine services. *One* *standard.*"
-        art={<ServicesReel />}
+        index="Operations · Strategy · Technology"
+        title="Every service. *One* *standard.*"
+        art={<ArtReel items={SERVICE_REEL} />}
         lead={
           <p>
             Operations that care for your customers, studies and strategy that create value, and technology delivered with precision — each
@@ -56,15 +40,15 @@ export function Services() {
         }
       />
 
-      <section className="svc-index" aria-labelledby="svc-index-title">
+      <section className="svc-index" id="svc-index" aria-labelledby="svc-index-title">
         <div className="container">
           <div className="svc-index__bar">
             <h2 id="svc-index-title" className="t-label">
               All services
             </h2>
-            <div className="svc-filter" role="group" aria-label="Highlight a discipline">
+            <div className="svc-filter" role="group" aria-label="Show a discipline">
               <button type="button" className="svc-filter__btn" aria-pressed={focus === 'all'} onClick={() => setFocus('all')}>
-                All <span className="t-num">09</span>
+                All
               </button>
               {ORDER.map((p) => (
                 <button
@@ -75,61 +59,48 @@ export function Services() {
                   onClick={() => setFocus(p)}
                 >
                   <span className={`metal-dot metal-dot--${PILLARS[p].metal}`} aria-hidden="true" />
-                  {PILLARS[p].name} <span className="t-num">0{servicesInPillar(p).length}</span>
+                  {PILLARS[p].name}
                 </button>
               ))}
             </div>
           </div>
 
-          <ol
-            className="svc-rows"
-            role="list"
-            onPointerEnter={() => setInList(true)}
-            onPointerLeave={() => {
-              setInList(false);
-              setHover(null);
-            }}
-          >
-            {SERVICES.map((s, i) => {
-              const p = PILLARS[s.pillar];
-              const dim = focus !== 'all' && focus !== s.pillar;
+          <div className="prd-groups svc-groups">
+            {ORDER.filter((id) => focus === 'all' || focus === id).map((id) => {
+              const p = PILLARS[id];
               return (
-                <li
-                  key={s.slug}
-                  className={`svc-rows__item metal-${p.metal}${dim ? ' is-dim' : ''}${hover?.slug === s.slug ? ' is-hover' : ''}`}
-                  data-reveal="up"
-                  style={{ ['--d' as string]: `${Math.min(i, 5) * 70}ms` }}
-                >
-                  <TLink to={servicePath(s)} className="svc-row" onPointerEnter={() => setHover(s)} onFocus={() => setHover(s)} data-cursor="View">
-                    <span className="svc-row__num t-num">{s.number}</span>
-                    <span className="svc-row__main">
-                      <span className="svc-row__pillar">
-                        <span className={`metal-dot metal-dot--${p.metal}`} aria-hidden="true" />
-                        {p.name}
-                      </span>
-                      <span className="svc-row__name">{s.name}</span>
-                    </span>
-                    <span className="svc-row__short">{s.short}</span>
-                    <span className="svc-row__arrow" aria-hidden="true">
-                      <svg viewBox="0 0 22 10" fill="none" stroke="currentColor" strokeWidth="1.2">
-                        <path d="M0 5h20M16 1l4 4-4 4" />
-                      </svg>
-                    </span>
-                  </TLink>
-                </li>
+                // keyed by the filter too, so a newly shown discipline plays its reveal again
+                <section key={`${focus}-${id}`} className={`prd-group metal-${p.metal}`} aria-labelledby={`svc-group-${id}`} data-reveal="up">
+                  <div className="prd-group__head">
+                    <h3 id={`svc-group-${id}`} className="prd-group__name">
+                      <span className={`metal-dot metal-dot--${p.metal}`} aria-hidden="true" />
+                      {p.name}
+                    </h3>
+                    <p className="t-body prd-group__desc">{p.description}</p>
+                  </div>
+                  <ul className="prd-grid" role="list">
+                    {servicesInPillar(id).map((s) => (
+                      <li key={s.slug}>
+                        <TLink to={servicePath(s)} className="prd-card prd-card--still">
+                          {serviceArt(s.slug) && (
+                            <img className="prd-card__img art-feather" src={serviceArt(s.slug)} alt="" width={690} height={690} loading="lazy" decoding="async" />
+                          )}
+                          <span className="prd-card__name">{s.name}</span>
+                          <span className="prd-card__short">{s.short}</span>
+                          <span className="prd-card__foot">
+                            <svg className="prd-card__arrow" viewBox="0 0 22 10" fill="none" stroke="currentColor" strokeWidth="1.2" aria-hidden="true">
+                              <path d="M0 5h20M16 1l4 4-4 4" />
+                            </svg>
+                          </span>
+                        </TLink>
+                      </li>
+                    ))}
+                  </ul>
+                </section>
               );
             })}
-          </ol>
-        </div>
-
-        {showPreview && (
-          <div className={`svc-preview${inList && hover ? ' is-on' : ''}`} ref={previewRef} aria-hidden="true">
-            <div className="svc-preview__inner">
-              {inList && <RibbonCanvas form={hover?.form ?? SERVICES[0].form} className="svc-preview__canvas" fill={0.42} influence={0.9} spin={0.5} />}
-              <span className="svc-preview__label t-num">{hover?.number}</span>
-            </div>
           </div>
-        )}
+        </div>
       </section>
 
       <section className="svc-models section" aria-labelledby="svc-models-title">
@@ -149,7 +120,6 @@ export function Services() {
           <div className="svc-models__grid">
             {ENGAGEMENT_MODELS.map((m, i) => (
               <article key={m.key} className="svc-model" data-reveal="up" style={{ ['--d' as string]: `${i * 120}ms` }}>
-                <p className="t-num svc-model__num">0{i + 1}</p>
                 <h3 className="svc-model__title">{m.title}</h3>
                 <p className="svc-model__caption">{m.caption}</p>
                 <p className="t-body">{m.text}</p>

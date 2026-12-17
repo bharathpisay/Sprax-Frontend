@@ -42,7 +42,8 @@
 }
 .ps__tick {
   position: relative;
-  padding-top: 14px;
+  width: 34px;
+  height: 2px;
   font-family: var(--font-mono);
   font-size: 0.7rem;
   letter-spacing: 0.1em;
@@ -115,15 +116,6 @@
   transform: translate3d(0, -60px, 0);
   clip-path: inset(0 0 0 0);
 }
-.ps__num {
-  font-size: clamp(5rem, 11vw, 12rem);
-  font-stretch: 125%;
-  font-weight: 200;
-  line-height: 0.8;
-  letter-spacing: -0.05em;
-  color: transparent;
-  -webkit-text-stroke: 1px rgba(197, 163, 104, 0.55);
-}
 .ps__title {
   font-size: clamp(2.2rem, 4.4vw, 4.8rem);
   font-stretch: 116%;
@@ -141,9 +133,6 @@
 @media (max-width: 899px) {
   .ps__grid {
     grid-template-columns: 1fr;
-  }
-  .ps__num {
-    font-size: 4.4rem;
   }
 }
 
@@ -240,10 +229,6 @@
   justify-self: start;
   margin-left: clamp(40px, 7vw, 120px);
 }
-.mp__num {
-  font-size: 0.75rem;
-  color: var(--gold);
-}
 .mp__title {
   font-size: clamp(2.2rem, 4vw, 4.2rem);
   font-stretch: 120%;
@@ -316,17 +301,12 @@
 .eng__tab {
   position: relative;
   display: grid;
-  grid-template-columns: 2.8em 1fr;
   align-items: baseline;
-  gap: 10px;
   padding: 26px 0;
   text-align: left;
   border-bottom: 1px solid var(--hairline);
   color: var(--fg-3);
   transition: color 0.4s var(--ease-out);
-}
-.eng__tab-num {
-  font-size: 0.75rem;
 }
 .eng__tab-title {
   font-size: clamp(1.4rem, 2.2vw, 2.3rem);
@@ -351,9 +331,6 @@
 }
 .eng__tab.is-active {
   color: var(--fg);
-}
-.eng__tab.is-active .eng__tab-num {
-  color: var(--gold);
 }
 .eng__tab.is-active .eng__tab-bar {
   transform: scaleX(1);
@@ -419,11 +396,6 @@
   gap: 10px;
   color: var(--fg);
   transition: color 0.3s var(--ease-out);
-}
-.eng__services .t-num {
-  padding-top: 0.25em;
-  font-size: 0.7rem;
-  color: var(--gold);
 }
 .eng__services a:hover {
   color: var(--champagne);

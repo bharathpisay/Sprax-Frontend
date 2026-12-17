@@ -1,6 +1,6 @@
 import { HomeStage } from '../components/hero/HomeStage';
-import { ProductsShowcase } from '../components/home/ProductsShowcase';
-import { ServicesGallery } from '../components/home/ServicesGallery';
+import { ProductsGallery } from '../components/home/ProductsGallery';
+import { ServicesRow } from '../components/home/ServicesRow';
 import { MethodOrbit } from '../components/home/MethodOrbit';
 import { Commitments } from '../components/home/Commitments';
 import { ClosingCta } from '../components/home/ClosingCta';
@@ -9,8 +9,8 @@ export function Home() {
   return (
     <>
       <HomeStage />
-      <ProductsShowcase />
-      <ServicesGallery />
+      <ProductsGallery />
+      <ServicesRow />
       <MethodOrbit />
       <Commitments />
       <ClosingCta />

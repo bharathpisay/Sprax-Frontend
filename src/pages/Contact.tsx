@@ -48,9 +48,8 @@ export function Contact() {
             <div className="contact__block" data-reveal="up" style={{ ['--d' as string]: '220ms' }}>
               <h2 className="t-label contact__h">What happens next</h2>
               <ol className="contact__next" role="list">
-                {NEXT.map((n, i) => (
+                {NEXT.map((n) => (
                   <li key={n.title}>
-                    <span className="t-num contact__next-num">0{i + 1}</span>
                     <div>
                       <h3 className="contact__next-title">{n.title}</h3>
                       <p className="contact__next-text">{n.text}</p>

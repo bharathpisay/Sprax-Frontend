@@ -1,15 +1,14 @@
 import { useParams } from 'react-router';
 import { NotFound } from './NotFound';
-import { RibbonCanvas } from '../components/ribbon/RibbonCanvas';
 import { ClosingCta } from '../components/home/ClosingCta';
 import { TLink } from '../components/layout/PageTransition';
 import { Button } from '../components/ui/Button';
 import { ArrowLink } from '../components/ui/ArrowLink';
 import { Pending } from '../components/ui/Pending';
 import { SplitText } from '../components/ui/SplitText';
-import { SHOW_PENDING_MARKERS } from '../content/company';
 import { visibleFacts } from '../content/facts';
 import { DIGITAL_ASSET_NOTICE, PRODUCT_BY_SLUG, PRODUCT_GROUPS, PRODUCTS, productFacts, productPath, productsInGroup } from '../content/products';
+import { productArt } from '../content/product-art';
 import '../components/page/page.css';
 import '../components/services/service-detail.css';
 import '../components/products/products.css';
@@ -26,7 +25,7 @@ export function ProductDetail() {
   const related = productsInGroup(product.group).filter((p) => p.slug !== product.slug);
   const ask = `/contact?product=${product.slug}`;
   const facts = visibleFacts(productFacts(product));
-  const showStatus = product.status != null || SHOW_PENDING_MARKERS;
+  const showStatus = product.status != null;
 
   return (
     <div className={`svc prd metal-${group.metal}`} key={product.slug}>
@@ -35,14 +34,12 @@ export function ProductDetail() {
         <div className="container svc-hero__grid">
           <div className="svc-hero__copy">
             <p className="svc-hero__meta" data-reveal="left">
-              <span className="t-num t-gold">{product.number}</span>
-              <span className="svc-hero__sep" aria-hidden="true" />
               <span className={`metal-dot metal-dot--${group.metal}`} aria-hidden="true" />
               <span className="t-label">{group.name}</span>
               {showStatus && (
                 <>
                   <span className="svc-hero__sep" aria-hidden="true" />
-                  {product.status ? <span className="chip">{product.status}</span> : <Pending label="Status to be confirmed" />}
+                  {product.status ? <span className="chip">{product.status}</span> : null}
                 </>
               )}
             </p>
@@ -63,11 +60,9 @@ export function ProductDetail() {
             </div>
           </div>
           <div className="svc-hero__art" data-reveal="blur" style={{ ['--d' as string]: '160ms' }}>
-            <RibbonCanvas form={product.form} className="svc-hero__canvas" interactive fill={0.5} influence={1} label={`${product.name}: a sculpted metallic ribbon, drag to turn it`} />
-            <span className="svc-hero__plinth" aria-hidden="true" />
-            <span className="svc-hero__hint t-label" aria-hidden="true">
-              Drag to turn
-            </span>
+            {productArt(product.slug) && (
+              <img className="svc-hero__img art-feather" src={productArt(product.slug)} alt="" width={690} height={690} fetchPriority="high" decoding="async" />
+            )}
           </div>
         </div>
         <span className="page-hero__rule" data-reveal="line" aria-hidden="true" />
@@ -103,12 +98,10 @@ export function ProductDetail() {
               </p>
               <SplitText as="h2" id="prd-features-title" className="t-h1" text="What it *does.*" />
             </div>
-            <Pending label="Draft description, awaiting confirmation" className="block-head__aside" />
           </div>
           <ol className="svc-caps__grid" role="list">
             {product.features.map((c, i) => (
               <li key={c.title} className="svc-cap" data-reveal="up" style={{ ['--d' as string]: `${(i % 2) * 120 + Math.floor(i / 2) * 60}ms` }}>
-                <span className="svc-cap__num t-num">{String(i + 1).padStart(2, '0')}</span>
                 <h3 className="svc-cap__title">{c.title}</h3>
                 <p className="svc-cap__text">{c.text}</p>
               </li>
@@ -163,7 +156,6 @@ export function ProductDetail() {
             {related.map((r) => (
               <li key={r.slug} data-reveal="up">
                 <TLink to={productPath(r)} className="svc-related__link" data-cursor="View">
-                  <span className="t-num">{r.number}</span>
                   <span className="svc-related__name">{r.name}</span>
                   <span className="svc-related__short">{r.short}</span>
                 </TLink>
@@ -173,11 +165,11 @@ export function ProductDetail() {
 
           <nav className="svc-pager" aria-label="More products">
             <TLink to={productPath(prev)} className="svc-pager__link svc-pager__link--prev">
-              <span className="t-label">Previous · {prev.number}</span>
+              <span className="t-label">Previous</span>
               <span className="svc-pager__name">{prev.name}</span>
             </TLink>
             <TLink to={productPath(next)} className="svc-pager__link svc-pager__link--next">
-              <span className="t-label">Next · {next.number}</span>
+              <span className="t-label">Next</span>
               <span className="svc-pager__name">{next.name}</span>
             </TLink>
           </nav>

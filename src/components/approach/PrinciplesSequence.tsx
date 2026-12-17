@@ -48,9 +48,7 @@ export function PrinciplesSequence() {
             <SplitText as="h2" id="ps-title" className="t-h1" text="Five principles behind *every* *engagement.*" />
             <div className="ps__rail" aria-hidden="true">
               {PRINCIPLES.map((p, i) => (
-                <span key={p.title} className={`ps__tick${pinned && i === active ? ' is-active' : ''}${pinned && i < active ? ' is-past' : ''}`}>
-                  0{i + 1}
-                </span>
+                <span key={p.title} className={`ps__tick${pinned && i === active ? ' is-active' : ''}${pinned && i < active ? ' is-past' : ''}`} />
               ))}
             </div>
           </div>
@@ -61,9 +59,6 @@ export function PrinciplesSequence() {
                 className={`ps__item${!pinned || i === active ? ' is-active' : ''}${pinned && i < active ? ' is-past' : ''}`}
                 data-reveal={pinned ? undefined : 'up'}
               >
-                <span className="ps__num" aria-hidden="true">
-                  0{i + 1}
-                </span>
                 <h3 className="ps__title">{p.title}</h3>
                 <p className="ps__text">{p.text}</p>
               </li>

@@ -30,11 +30,10 @@ type ListKey = 'services' | 'products';
 interface Choice {
   slug: string;
   label: string;
-  num: string;
 }
 
-const SERVICE_CHOICES: Choice[] = [...SERVICES.map((s) => ({ slug: s.slug, label: s.name, num: s.number })), { slug: NOT_SURE, label: 'Not sure yet', num: '—' }];
-const PRODUCT_CHOICES: Choice[] = PRODUCT_GROUP_ORDER.flatMap(productsInGroup).map((p) => ({ slug: p.slug, label: p.name, num: p.number }));
+const SERVICE_CHOICES: Choice[] = [...SERVICES.map((s) => ({ slug: s.slug, label: s.name })), { slug: NOT_SURE, label: 'Not sure yet' }];
+const PRODUCT_CHOICES: Choice[] = PRODUCT_GROUP_ORDER.flatMap(productsInGroup).map((p) => ({ slug: p.slug, label: p.name }));
 
 /** Ticks a known slug from the query string (?service= / ?product=), once. */
 const prefill = (s: Values, k: ListKey, slug: string | null, known: Record<string, unknown>): Values =>
@@ -240,9 +239,6 @@ export function EnquiryForm() {
           return (
             <label key={c.slug} className={`enq-chip${on ? ' is-on' : ''}`}>
               <input type="checkbox" checked={on} onChange={() => toggle(k, c.slug)} />
-              <span className="enq-chip__num t-num" aria-hidden="true">
-                {c.num}
-              </span>
               {c.label}
             </label>
           );
@@ -276,7 +272,7 @@ export function EnquiryForm() {
       {!ENQUIRY_ENDPOINT && (
         <p className="notice enq-preview-note">
           <span>
-            <strong>Preview:</strong> the enquiry channel is awaiting confirmation, so submissions are not sent yet.
+            <strong>Preview:</strong> online submissions are not switched on yet, so this form does not send.
             {COMPANY.email && (
               <>
                 {' '}

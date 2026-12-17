@@ -25,7 +25,7 @@ export function Approach() {
       <PrinciplesSequence />
       <MethodPath />
       <EngagementTabs />
-      <Commitments link={{ to: '/services', label: 'Explore the nine services' }} />
+      <Commitments link={{ to: '/services', label: 'Explore our services' }} />
       <ClosingCta />
     </>
   );

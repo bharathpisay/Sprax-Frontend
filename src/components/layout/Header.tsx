@@ -7,6 +7,8 @@ import { Button } from '../ui/Button';
 import { RibbonCanvas } from '../ribbon/RibbonCanvas';
 import { NAV, type MegaKey, type MegaNav } from '../../content/navigation';
 import { PILLARS, servicePath, servicesInPillar, type PillarId, type Service } from '../../content/services';
+import { serviceArt } from '../../content/service-art';
+import { productArt } from '../../content/product-art';
 import { PRODUCT_GROUPS, PRODUCT_GROUP_ORDER, productPath, productsInGroup } from '../../content/products';
 import { useSmoothScroll } from '../../lib/smooth-scroll';
 import './header.css';
@@ -14,7 +16,7 @@ import './header.css';
 const PILLAR_ORDER: PillarId[] = ['operations', 'strategy', 'technology'];
 
 /* ---- mega menus: one per NAV entry with `mega`, same markup and behaviour --- */
-type MegaItem = Pick<Service, 'slug' | 'number' | 'name' | 'short' | 'form'> & { to: string; groupName: string };
+type MegaItem = Pick<Service, 'slug' | 'number' | 'name' | 'short' | 'form'> & { to: string; groupName: string; art?: string };
 interface MegaGroup {
   name: string;
   metal: string;
@@ -24,11 +26,11 @@ interface MegaGroup {
 const MEGA: Record<MegaKey, MegaGroup[]> = {
   services: PILLAR_ORDER.map((p) => ({
     ...PILLARS[p],
-    items: servicesInPillar(p).map((s) => ({ ...s, to: servicePath(s), groupName: PILLARS[p].name })),
+    items: servicesInPillar(p).map((s) => ({ ...s, to: servicePath(s), groupName: PILLARS[p].name, art: serviceArt(s.slug) })),
   })),
   products: PRODUCT_GROUP_ORDER.map((g) => ({
     ...PRODUCT_GROUPS[g],
-    items: productsInGroup(g).map((p) => ({ ...p, to: productPath(p), groupName: PRODUCT_GROUPS[g].name })),
+    items: productsInGroup(g).map((p) => ({ ...p, to: productPath(p), groupName: PRODUCT_GROUPS[g].name, art: productArt(p.slug) })),
   })),
 };
 const MEGA_NAV = NAV.filter((item): item is MegaNav => 'mega' in item);
@@ -278,7 +280,6 @@ export function Header() {
         {MEGA_NAV.map(({ mega: key, label, to }) => {
           const open = megaOpen === key;
           const groups = MEGA[key];
-          const count = groups.flatMap((g) => g.items).length;
           const shown = preview[key] ?? groups[0].items[0];
           const show = (item: MegaItem) => setPreview((p) => ({ ...p, [key]: item }));
           return (
@@ -300,9 +301,23 @@ export function Header() {
             >
               <div className="mega__inner">
                 <div className="mega__preview">
-                  <div className="mega__canvas">{open && <RibbonCanvas form={shown.form} fill={0.36} influence={0.6} spin={0.25} />}</div>
+                  <div className="mega__canvas">
+                    {open &&
+                      (shown.art ? (
+                        // every illustration is mounted while the menu is open, so hovering swaps them instantly
+                        groups
+                          .flatMap((g) => g.items)
+                          .map((it) =>
+                            it.art ? (
+                              <img key={it.slug} className={`mega__img art-feather${it.slug === shown.slug ? ' is-shown' : ''}`} src={it.art} alt="" width={690} height={690} decoding="async" />
+                            ) : null,
+                          )
+                      ) : (
+                        <RibbonCanvas form={shown.form} fill={0.36} influence={0.6} spin={0.25} />
+                      ))}
+                  </div>
                   <p className="t-label mega__num">
-                    <span className="t-gold">{shown.number}</span> / {String(count).padStart(2, '0')} — {shown.groupName}
+                    {shown.groupName}
                   </p>
                   <p className="mega__short">{shown.short}</p>
                   <TLink to={to} className="mega__all">
@@ -327,7 +342,6 @@ export function Header() {
                               onFocus={() => show(s)}
                               aria-current={location.pathname === s.to ? 'page' : undefined}
                             >
-                              <span className="mega__link-num">{s.number}</span>
                               <span className="mega__link-name">{s.name}</span>
                             </TLink>
                           </li>

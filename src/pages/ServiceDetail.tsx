@@ -1,12 +1,12 @@
 import { useParams } from 'react-router';
 import { NotFound } from './NotFound';
-import { RibbonCanvas } from '../components/ribbon/RibbonCanvas';
 import { ClosingCta } from '../components/home/ClosingCta';
 import { TLink } from '../components/layout/PageTransition';
 import { Button } from '../components/ui/Button';
 import { ArrowLink } from '../components/ui/ArrowLink';
 import { SplitText } from '../components/ui/SplitText';
 import { PILLARS, SERVICE_BY_SLUG, SERVICES, servicePath, servicesInPillar } from '../content/services';
+import { serviceArt } from '../content/service-art';
 import '../components/page/page.css';
 import '../components/services/service-detail.css';
 
@@ -35,8 +35,6 @@ export function ServiceDetail() {
         <div className="container svc-hero__grid">
           <div className="svc-hero__copy">
             <p className="svc-hero__meta" data-reveal="left">
-              <span className="t-num t-gold">{service.number}</span>
-              <span className="svc-hero__sep" aria-hidden="true" />
               <span className={`metal-dot metal-dot--${pillar.metal}`} aria-hidden="true" />
               <span className="t-label">{pillar.name}</span>
             </p>
@@ -48,15 +46,13 @@ export function ServiceDetail() {
               <Button to={enquire} variant="solid">
                 Enquire about this service
               </Button>
-              <ArrowLink to="/services">All nine services</ArrowLink>
+              <ArrowLink to="/services">All services</ArrowLink>
             </div>
           </div>
           <div className="svc-hero__art" data-reveal="blur" style={{ ['--d' as string]: '160ms' }}>
-            <RibbonCanvas form={service.form} className="svc-hero__canvas" interactive fill={0.5} influence={1} label={`${service.name}: a sculpted metallic ribbon, drag to turn it`} />
-            <span className="svc-hero__plinth" aria-hidden="true" />
-            <span className="svc-hero__hint t-label" aria-hidden="true">
-              Drag to turn
-            </span>
+            {serviceArt(service.slug) && (
+              <img className="svc-hero__img art-feather" src={serviceArt(service.slug)} alt="" width={690} height={690} fetchPriority="high" decoding="async" />
+            )}
           </div>
         </div>
         <span className="page-hero__rule" data-reveal="line" aria-hidden="true" />
@@ -92,7 +88,6 @@ export function ServiceDetail() {
           <ol className="svc-caps__grid" role="list">
             {service.capabilities.map((c, i) => (
               <li key={c.title} className="svc-cap" data-reveal="up" style={{ ['--d' as string]: `${(i % 2) * 120 + Math.floor(i / 2) * 60}ms` }}>
-                <span className="svc-cap__num t-num">{String(i + 1).padStart(2, '0')}</span>
                 <h3 className="svc-cap__title">{c.title}</h3>
                 <p className="svc-cap__text">{c.text}</p>
               </li>
@@ -177,7 +172,6 @@ export function ServiceDetail() {
             {related.map((r) => (
               <li key={r.slug} data-reveal="up">
                 <TLink to={servicePath(r)} className="svc-related__link" data-cursor="View">
-                  <span className="t-num">{r.number}</span>
                   <span className="svc-related__name">{r.name}</span>
                   <span className="svc-related__short">{r.short}</span>
                 </TLink>
@@ -187,11 +181,11 @@ export function ServiceDetail() {
 
           <nav className="svc-pager" aria-label="More services">
             <TLink to={servicePath(prev)} className="svc-pager__link svc-pager__link--prev">
-              <span className="t-label">Previous · {prev.number}</span>
+              <span className="t-label">Previous</span>
               <span className="svc-pager__name">{prev.name}</span>
             </TLink>
             <TLink to={servicePath(next)} className="svc-pager__link svc-pager__link--next">
-              <span className="t-label">Next · {next.number}</span>
+              <span className="t-label">Next</span>
               <span className="svc-pager__name">{next.name}</span>
             </TLink>
           </nav>

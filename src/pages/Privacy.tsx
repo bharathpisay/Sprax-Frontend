@@ -24,12 +24,14 @@ export function Privacy() {
       <section className="section" aria-label="Privacy notice">
         <div className="container">
           <div className="prose">
-            <p className="notice">
-              <span>
-                <strong>Draft — pending legal review.</strong> This notice is a working draft prepared for SPRAX GLOBAL. It must be reviewed
-                against the laws that apply to the company before publication. Items marked “to be confirmed” require company input.
-              </span>
-            </p>
+            {SHOW_PENDING_MARKERS && (
+              <p className="notice">
+                <span>
+                  <strong>Draft — pending legal review.</strong> This notice is a working draft prepared for SPRAX GLOBAL. It must be reviewed
+                  against the laws that apply to the company before publication.
+                </span>
+              </p>
+            )}
 
             <h2>Who we are</h2>
             <p>

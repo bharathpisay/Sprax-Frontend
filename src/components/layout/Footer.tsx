@@ -3,7 +3,7 @@ import { Logo } from '../ui/Logo';
 import { Pending } from '../ui/Pending';
 import { contactFacts, visibleFacts } from '../../content/facts';
 import { COMPANY } from '../../content/company';
-import { PILLARS, servicePath, servicesInPillar, type PillarId } from '../../content/services';
+import { PILLARS, type PillarId } from '../../content/services';
 import { PRODUCT_GROUP_ORDER, PRODUCT_GROUPS, productPath, productsInGroup } from '../../content/products';
 import { useSmoothScroll } from '../../lib/smooth-scroll';
 import './footer.css';
@@ -47,10 +47,10 @@ export function Footer() {
                 <TLink to="/approach">Business approach</TLink>
               </li>
               <li>
-                <TLink to="/services">All services</TLink>
+                <TLink to="/products">All products</TLink>
               </li>
               <li>
-                <TLink to="/products">All products</TLink>
+                <TLink to="/services">All services</TLink>
               </li>
               <li>
                 <TLink to="/contact">Business enquiries</TLink>
@@ -61,25 +61,18 @@ export function Footer() {
             </ul>
           </nav>
 
-          <nav className="site-footer__services" aria-label="Services">
-            {PILLAR_ORDER.map((p) => (
-              <div className="site-footer__col" key={p}>
-                <p className="t-label site-footer__heading">{PILLARS[p].name}</p>
-                <ul role="list">
-                  {servicesInPillar(p).map((s) => (
-                    <li key={s.slug}>
-                      <TLink to={servicePath(s)}>
-                        <span className="site-footer__num">{s.number}</span>
-                        {s.name}
-                      </TLink>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
+          <nav className="site-footer__col" aria-label="Services">
+            <p className="t-label site-footer__heading">Services</p>
+            <ul role="list">
+              {PILLAR_ORDER.map((p) => (
+                <li key={p}>
+                  <TLink to={`/services?focus=${p}#svc-index`}>{PILLARS[p].name}</TLink>
+                </li>
+              ))}
+            </ul>
           </nav>
 
-          <nav className="site-footer__services site-footer__products" aria-label="Products">
+          <nav className="site-footer__services" aria-label="Products">
             {PRODUCT_GROUP_ORDER.map((g) => (
               <div className="site-footer__col" key={g}>
                 <p className="t-label site-footer__heading">{PRODUCT_GROUPS[g].name}</p>
@@ -87,7 +80,6 @@ export function Footer() {
                   {productsInGroup(g).map((p) => (
                     <li key={p.slug}>
                       <TLink to={productPath(p)}>
-                        <span className="site-footer__num">{p.number}</span>
                         {p.name}
                       </TLink>
                     </li>

@@ -72,7 +72,6 @@ export function MethodPath() {
               <li key={m.key} className={`mp__stage mp__stage--${i % 2 ? 'r' : 'l'}${i <= lit ? ' is-lit' : ''}`}>
                 <span className="mp__node" aria-hidden="true" />
                 <div className="mp__card">
-                  <p className="mp__num t-num">0{i + 1}</p>
                   <h3 className="mp__title">{m.title}</h3>
                   <p className="mp__caption">{m.caption}</p>
                   <p className="mp__text">{m.text}</p>

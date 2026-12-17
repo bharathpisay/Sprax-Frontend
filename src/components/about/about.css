@@ -47,15 +47,11 @@
 .values__row {
   position: relative;
   display: grid;
-  grid-template-columns: 3.2em minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   align-items: baseline;
   gap: 24px;
   padding: clamp(26px, 3.4vw, 48px) 0;
   border-bottom: 1px solid var(--hairline);
-}
-.values__num {
-  font-size: 0.78rem;
-  color: var(--gold);
 }
 .values__word {
   font-size: clamp(2.4rem, 6vw, 6.6rem);
@@ -100,10 +96,9 @@
 }
 @media (max-width: 760px) {
   .values__row {
-    grid-template-columns: 2.4em 1fr;
+    grid-template-columns: 1fr;
   }
   .values__text {
-    grid-column: 2;
     justify-self: start;
   }
 }
