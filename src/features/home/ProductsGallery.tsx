@@ -18,8 +18,8 @@ const offsetOf = (i: number, active: number) => {
 
 /**
  * SPRAX GLOBAL's own products, three at a time in gold-metal frames: the middle one is
- * the active product, the next ones glimpsed at the edges. Thumbnails, drag or swipe change it;
- * it advances every few seconds and holds while hovered, dragged, focused or off screen.
+ * the active product, the next ones glimpsed at the edges. Thumbnails, arrow keys, drag or swipe
+ * (one product per gesture) change it; it advances every few seconds and holds while hovered, focused or off screen.
  */
 export function ProductsGallery() {
   const rootRef = useRef<HTMLDivElement>(null);
@@ -27,61 +27,36 @@ export function ProductsGallery() {
   const thumbsRef = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(START);
   const [hovered, setHovered] = useState(false);
-  const [dragging, setDragging] = useState(false);
   const inView = useInView(rootRef);
   const go = (delta: number) => setActive((a) => wrap(a + delta));
 
-  // drag / swipe the spotlight
+  // one product per swipe: mouse drag, touch swipe or trackpad swipe.
+  // Sliding left to right brings in the previous product, like a phone gallery.
   useEffect(() => {
     const stage = stageRef.current!;
+    const SWIPE = 40;
     let down = false;
     let moved = false;
     let x0 = 0;
-    let lastX = 0;
-    let lastT = 0;
-    let v = 0;
-    const reset = () => {
-      stage.style.setProperty('--drag', '0px');
-      setDragging(false);
-    };
     const onDown = (e: PointerEvent) => {
       if (e.pointerType === 'mouse' && e.button !== 0) return;
       down = true;
       moved = false;
-      x0 = lastX = e.clientX;
-      lastT = e.timeStamp;
-      v = 0;
+      x0 = e.clientX;
     };
     const onMove = (e: PointerEvent) => {
-      if (!down) return;
-      const dx = e.clientX - x0;
-      if (!moved) {
-        if (Math.abs(dx) < 8) return;
-        moved = true;
-        setDragging(true);
-        stage.setPointerCapture(e.pointerId);
-      }
-      const dt = Math.max(1, e.timeStamp - lastT);
-      v = v * 0.6 + ((e.clientX - lastX) / dt) * 0.4;
-      lastX = e.clientX;
-      lastT = e.timeStamp;
-      stage.style.setProperty('--drag', `${dx}px`);
+      if (!down || moved || Math.abs(e.clientX - x0) < 8) return;
+      moved = true;
+      stage.setPointerCapture(e.pointerId);
     };
-    const onUp = () => {
+    const onUp = (e: PointerEvent) => {
       if (!down) return;
       down = false;
-      if (!moved) return;
-      const dx = lastX - x0;
-      const gap = parseFloat(getComputedStyle(stage).getPropertyValue('--gap')) || 0;
-      const step = (stage.querySelector<HTMLElement>('.ps-slide')?.offsetWidth ?? 1) + gap;
-      let n = Math.round(-(dx + v * 180) / step);
-      if (n === 0 && Math.abs(dx) > 40) n = dx < 0 ? 1 : -1;
-      reset();
-      if (n) go(Math.max(-3, Math.min(3, n)));
+      const dx = e.clientX - x0;
+      if (moved && Math.abs(dx) > SWIPE) go(dx < 0 ? 1 : -1);
     };
     const onCancel = () => {
       down = false;
-      if (moved) reset();
     };
     // a drag must not also follow the link it started on
     const onClick = (e: MouseEvent) => {
@@ -90,17 +65,42 @@ export function ProductsGallery() {
       e.stopPropagation();
       moved = false;
     };
+    // links would start the browser's own drag and cancel ours
+    const onDragStart = (e: DragEvent) => e.preventDefault();
+    // trackpad: one step per gesture; momentum events keep the lock until they go quiet
+    let sum = 0;
+    let locked = false;
+    let quiet = 0;
+    const onWheel = (e: WheelEvent) => {
+      if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
+      e.preventDefault();
+      clearTimeout(quiet);
+      quiet = window.setTimeout(() => {
+        locked = false;
+        sum = 0;
+      }, 180);
+      if (locked) return;
+      sum += e.deltaX;
+      if (Math.abs(sum) < SWIPE) return;
+      locked = true;
+      go(sum > 0 ? 1 : -1);
+    };
     stage.addEventListener('pointerdown', onDown);
     stage.addEventListener('pointermove', onMove);
     stage.addEventListener('pointerup', onUp);
     stage.addEventListener('pointercancel', onCancel);
     stage.addEventListener('click', onClick, true);
+    stage.addEventListener('dragstart', onDragStart);
+    stage.addEventListener('wheel', onWheel, { passive: false });
     return () => {
+      clearTimeout(quiet);
       stage.removeEventListener('pointerdown', onDown);
       stage.removeEventListener('pointermove', onMove);
       stage.removeEventListener('pointerup', onUp);
       stage.removeEventListener('pointercancel', onCancel);
       stage.removeEventListener('click', onClick, true);
+      stage.removeEventListener('dragstart', onDragStart);
+      stage.removeEventListener('wheel', onWheel);
     };
   }, []);
 
@@ -112,7 +112,7 @@ export function ProductsGallery() {
     strip.scrollTo({ left: thumb.offsetLeft - strip.clientWidth / 2 + thumb.offsetWidth / 2, behavior: 'smooth' });
   }, [active]);
 
-  const paused = hovered || dragging || !inView;
+  const paused = hovered || !inView;
 
   return (
     <section className="sg" aria-labelledby="sg-title">
@@ -128,7 +128,7 @@ export function ProductsGallery() {
 
       <div
         ref={rootRef}
-        className={`ps${paused ? ' is-paused' : ''}${dragging ? ' is-dragging' : ''}`}
+        className={`ps${paused ? ' is-paused' : ''}`}
         role="region"
         aria-roledescription="carousel"
         aria-label="SPRAX GLOBAL products"
@@ -200,6 +200,10 @@ export function ProductsGallery() {
             );
           })}
         </div>
+
+        <p className="sg__more">
+          <ArrowLink to="/services">Also: services for businesses</ArrowLink>
+        </p>
       </div>
     </section>
   );

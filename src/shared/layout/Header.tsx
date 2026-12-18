@@ -46,7 +46,7 @@ export function Header() {
   const [preview, setPreview] = useState<Partial<Record<MegaKey, MegaItem>>>({});
   const megaId = useId();
   const panels = useRef<Partial<Record<MegaKey, HTMLDivElement | null>>>({});
-  const triggers = useRef<Partial<Record<MegaKey, HTMLButtonElement | null>>>({});
+  const triggers = useRef<Partial<Record<MegaKey, HTMLAnchorElement | null>>>({});
   const navRef = useRef<HTMLElement>(null);
   const indicatorRef = useRef<HTMLSpanElement>(null);
   const closeTimer = useRef(0);
@@ -210,18 +210,19 @@ export function Header() {
               {NAV.map((item) =>
                 'mega' in item ? (
                   <li key={item.to} onPointerEnter={(e) => e.pointerType === 'mouse' && openMega(item.mega)} onPointerLeave={(e) => e.pointerType === 'mouse' && scheduleClose()}>
-                    <button
+                    {/* click goes to the section's index page; hover or the down arrow opens its menu */}
+                    <TLink
                       ref={(el) => {
                         triggers.current[item.mega] = el;
                       }}
-                      type="button"
+                      to={item.to}
                       className="site-nav__link"
                       aria-expanded={megaOpen === item.mega}
                       aria-controls={`${megaId}-${item.mega}`}
                       data-active={isActive(item.to)}
+                      aria-current={isActive(item.to) ? 'page' : undefined}
                       onPointerEnter={(e) => moveIndicator(e.currentTarget)}
                       onFocus={(e) => moveIndicator(e.currentTarget)}
-                      onClick={() => setMegaOpen((o) => (o === item.mega ? null : item.mega))}
                       onKeyDown={(e) => onTriggerKey(e, item.mega)}
                       onBlur={(e) => {
                         // this menu is open and focus left for somewhere other than its panel (and the pointer is not using it)
@@ -233,7 +234,7 @@ export function Header() {
                       <svg className="site-nav__chev" viewBox="0 0 10 6" aria-hidden="true">
                         <path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" strokeWidth="1.2" />
                       </svg>
-                    </button>
+                    </TLink>
                   </li>
                 ) : (
                   <li key={item.to}>

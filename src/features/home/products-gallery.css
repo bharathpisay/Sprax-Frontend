@@ -19,7 +19,7 @@
 }
 
 .ps {
-  --gap: 24px; /* read by the drag code too */
+  --gap: 24px;
   /* three cards across the content width */
   --w: calc((min(100vw, var(--max)) - 2 * var(--gutter) - 2 * var(--gap)) / 3);
   --ease: cubic-bezier(0.65, 0, 0.2, 1);
@@ -56,7 +56,7 @@
     0 40px 80px -30px rgba(0, 0, 0, 0.85),
     inset 0 1px 0 rgba(255, 255, 255, 0.45),
     inset 0 -1px 0 rgba(0, 0, 0, 0.35);
-  transform: translateX(calc(var(--o) * (var(--w) + var(--gap)) + var(--drag, 0px))) scale(0.94);
+  transform: translateX(calc(var(--o) * (var(--w) + var(--gap)))) scale(0.94);
   filter: brightness(0.35) saturate(0.8);
   visibility: hidden;
   cursor: pointer;
@@ -77,15 +77,12 @@
   filter: brightness(0.82);
 }
 .ps-slide.is-active {
-  transform: translateX(calc(var(--o) * (var(--w) + var(--gap)) + var(--drag, 0px)));
+  transform: translateX(calc(var(--o) * (var(--w) + var(--gap))));
   filter: none;
   cursor: auto;
 }
 .ps-slide:not(.is-side) > * {
   pointer-events: none;
-}
-.ps.is-dragging .ps-slide {
-  transition: none;
 }
 
 .ps-panel {
@@ -112,12 +109,6 @@
   gap: 14px;
   justify-items: start;
   min-height: 0;
-  transform: translateX(calc(var(--drag, 0px) * 0.04));
-  transition: transform 0.85s var(--ease);
-}
-.ps.is-dragging .ps-copy,
-.ps.is-dragging .ps-art {
-  transition: none;
 }
 .ps-name {
   font-size: clamp(1.6rem, 2.3vw, 2.5rem);
@@ -153,7 +144,7 @@
   position: relative;
   order: -1;
   min-height: 0;
-  transform: translateX(calc(var(--o) * -6% + var(--drag, 0px) * -0.12));
+  transform: translateX(calc(var(--o) * -6%));
   transition: transform 0.85s var(--ease);
 }
 .ps-art img {
@@ -172,6 +163,12 @@
 }
 
 /* ---- thumbnails ------------------------------------------------------------- */
+.sg__more {
+  display: flex;
+  justify-content: center;
+  margin-top: 32px;
+}
+
 .ps-thumbs {
   display: flex;
   justify-content: center;
