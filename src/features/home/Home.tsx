@@ -10,7 +10,7 @@ export function Home() {
       <HomeStage />
       <ProductsGallery />
       <MethodOrbit />
-      <Commitments />
+      <Commitments seal />
       <ClosingCta />
     </>
   );

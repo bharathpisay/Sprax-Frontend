@@ -53,6 +53,10 @@ export function Privacy() {
               The website itself does not use advertising or tracking cookies. If analytics are added in future, this notice will be updated
               first.
             </p>
+            <p>
+              Our pages show a Dun &amp; Bradstreet seal, which is loaded from Dun &amp; Bradstreet's servers. When it loads, they receive
+              your IP address and basic browser details, and may set their own cookies. Their own privacy notice covers how they use this.
+            </p>
 
             <h2>How we use it</h2>
             <p>

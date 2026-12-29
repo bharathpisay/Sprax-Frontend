@@ -1,0 +1,26 @@
+.duns {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  max-width: 27rem;
+}
+.duns__seal {
+  flex: none;
+  border: 0;
+  /* matches the seal page, so the frame stays transparent on the dark-scheme site */
+  color-scheme: light;
+}
+.duns__name {
+  font-weight: 500;
+  color: var(--fg);
+}
+.duns__number {
+  font-size: 0.95rem;
+  color: var(--fg-2);
+}
+.duns__note {
+  margin-top: 4px;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: var(--fg-2);
+}

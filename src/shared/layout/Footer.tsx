@@ -1,5 +1,6 @@
 import { TLink } from './PageTransition';
 import { Logo } from '../ui/Logo';
+import { DunsSeal } from '../ui/DunsSeal';
 import { Pending } from '../ui/Pending';
 import { contactFacts, visibleFacts } from '../content/facts';
 import { COMPANY } from '../content/company';
@@ -22,6 +23,7 @@ export function Footer() {
         <div className="site-footer__top">
           <div className="site-footer__brand">
             <Logo variant="full" plate={false} className="site-footer__logo" />
+            <DunsSeal className="site-footer__seal" />
           </div>
           <div className="site-footer__intro">
             <p className="site-footer__statement">

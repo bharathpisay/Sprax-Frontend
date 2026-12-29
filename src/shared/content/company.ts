@@ -19,6 +19,8 @@ export const COMPANY = {
 
   // ---- Confirmed by SPRAX GLOBAL ------------------------------------------
   email: 'info@spraxglobal.com' as string | null,
+  /** Dun & Bradstreet number, as shown on the company's D-U-N-S Registered profile. */
+  duns: '571274100',
 
   // ---- Awaiting confirmation ---------------------------------------------
   phone: null as string | null,
