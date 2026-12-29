@@ -160,8 +160,6 @@
 .mp__draw {
   stroke: var(--gold);
   stroke-width: 2;
-  stroke-dasharray: 1;
-  stroke-dashoffset: 1;
   filter: drop-shadow(0 0 6px rgba(197, 163, 104, 0.55));
 }
 .mp__stages {
@@ -228,6 +226,17 @@
   grid-column: 2;
   justify-self: start;
   margin-left: clamp(40px, 7vw, 120px);
+}
+/* the line reaches a node from above on the card's side: the card hangs below it */
+@media (min-width: 900px) {
+  .mp__stage {
+    grid-template-rows: repeat(2, minmax(0, 1fr));
+  }
+  .mp__card {
+    grid-row: 2;
+    align-self: start;
+    padding-top: 10px;
+  }
 }
 .mp__title {
   font-size: clamp(2.2rem, 4vw, 4.2rem);

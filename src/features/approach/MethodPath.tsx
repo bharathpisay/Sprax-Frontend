@@ -21,29 +21,29 @@ const PATH = (() => {
 /** The five movements as a path that draws itself as you read down it. */
 export function MethodPath() {
   const trackRef = useRef<HTMLDivElement>(null);
-  const drawRef = useRef<SVGPathElement>(null);
+  const revealRef = useRef<SVGRectElement>(null);
   const [lit, setLit] = useState(-1);
 
   useEffect(() => {
     const track = trackRef.current!;
-    const draw = drawRef.current!;
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reduce) {
-      draw.style.strokeDashoffset = '0';
-      setLit(N - 1);
+    // the gold line is uncovered from the top, so its tip sits exactly at the scroll
+    // position and each node lights as the line reaches it (a dash offset follows the
+    // curve's length instead, and is wrong once the SVG is stretched)
+    const show = (progress: number) => {
+      revealRef.current!.setAttribute('height', String(progress * 1000));
+      setLit(Math.floor(progress * N + 0.5) - 1);
+    };
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      show(1);
       return;
     }
     const st = ScrollTrigger.create({
       trigger: track,
       start: 'top 62%',
       end: 'bottom 62%',
-      onUpdate: (self) => {
-        draw.style.strokeDashoffset = String(1 - self.progress);
-        const i = Math.floor(self.progress * N + 0.42) - 1;
-        setLit((c) => (c === i ? c : i));
-      },
+      onUpdate: (self) => show(self.progress),
     });
-    draw.style.strokeDashoffset = String(1 - st.progress);
+    show(st.progress);
     return () => st.kill();
   }, []);
 
@@ -64,8 +64,11 @@ export function MethodPath() {
 
         <div className="mp__track" ref={trackRef}>
           <svg className="mp__svg" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true">
+            <clipPath id="mp-reveal">
+              <rect ref={revealRef} width={1000} height={0} />
+            </clipPath>
             <path className="mp__base" d={PATH} vectorEffect="non-scaling-stroke" />
-            <path className="mp__draw" ref={drawRef} d={PATH} pathLength={1} vectorEffect="non-scaling-stroke" />
+            <path className="mp__draw" d={PATH} clipPath="url(#mp-reveal)" vectorEffect="non-scaling-stroke" />
           </svg>
           <ol className="mp__stages" role="list">
             {METHOD.map((m, i) => (

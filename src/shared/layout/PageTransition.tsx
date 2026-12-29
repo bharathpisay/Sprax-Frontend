@@ -50,6 +50,8 @@ const saveScroll = () => {
     /* storage disabled: nothing to restore later */
   }
 };
+/* Headings rewrap when the web fonts arrive, which moves every scroll-driven scene below them. */
+const onFontsLoaded = () => ScrollTrigger.refresh();
 /** at most one save per frame */
 const onScroll = () => {
   if (savePending) return;
@@ -125,6 +127,7 @@ export function TransitionProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('popstate', onPopState);
+    document.fonts.addEventListener('loadingdone', onFontsLoaded);
     const y = reloadScroll();
     if (y) {
       // wait for fonts and pinned sections, which change the page's height
@@ -138,6 +141,7 @@ export function TransitionProvider({ children }: { children: ReactNode }) {
     return () => {
       window.removeEventListener('scroll', onScroll);
       window.removeEventListener('popstate', onPopState);
+      document.fonts.removeEventListener('loadingdone', onFontsLoaded);
     };
   }, []);
 
