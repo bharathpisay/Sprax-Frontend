@@ -433,10 +433,10 @@ export class HeroExperience {
 
   /** Jump the opening to its final state. */
   finishIntro() {
-    if (this.introTl) {
-      this.introTl.progress(1);
-      this.introTl = null;
-    }
+    // skipped before the opening began: the meshes may not exist yet
+    if (!this.introTl) return;
+    this.introTl.progress(1);
+    this.introTl = null;
     this.lock();
     Object.assign(this.st, { exposure: 1, intro: 1, ring: 1, particles: 1, interact: 1, sweepAmt: 0 });
   }

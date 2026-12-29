@@ -210,7 +210,8 @@ html[data-intro='playing'] .intro-veil {
   }
 }
 
-html[data-intro='pending'] .site-header {
+/* home: the header waits for the emblem */
+html:is([data-intro='pending'], [data-intro]:has(.hero)) .site-header {
   opacity: 0;
   transform: translateY(-14px);
   pointer-events: none;

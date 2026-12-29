@@ -1,17 +1,16 @@
 import { Fragment, useEffect, useRef, useState } from 'react';
 import { EmblemFallback, type EmblemFallbackHandle } from '../../../shared/emblem/EmblemFallback';
+import { DunsBadge } from './DunsBadge';
 import { Manifesto } from './Manifesto';
 import { gsap, ScrollTrigger } from '../../../shared/lib/gsap';
 import { getDeviceProfile } from '../../../shared/lib/device';
-import { HOME_INTRO, HOME_LINE, introLeft } from '../../../shared/lib/intro';
+import { HOME_COPY, HOME_EMBLEM, HOME_LINE, HOME_PATIENCE, introLeft } from '../../../shared/lib/intro';
 import { opensOnHero } from '../../../shared/layout/PageTransition';
 import type { HeroExperience } from './webgl/HeroExperience';
 import { COMPANY } from '../../../shared/content/company';
 import './hero.css';
 
 const TITLE = ['SPRAX', 'GLOBAL'];
-/** the shortest emblem opening that still reads, after a slow load (seconds) */
-const MIN_EMBLEM = 1;
 let liveStages = 0;
 
 /**
@@ -64,11 +63,17 @@ export function HomeStage() {
             { opacity: 1, '--track-boost': '0em', duration: 1.6 * d, ease: 'expo.out' },
             0.55 * d,
           )
+          .fromTo(
+            '.duns-badge__in',
+            { opacity: 0, x: 90 },
+            { opacity: 1, x: 0, duration: 1.4 * d, ease: 'expo.out' },
+            0.6 * d,
+          )
           .fromTo('.hero__meta', { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 1.1 * d, ease: 'power3.out', stagger: 0.12 * d }, 0.9 * d);
         return tl;
       });
-    /** in the opening, the copy starts while the emblem assembles and lands with it */
-    const introText = (seconds: number) => textTimeline(seconds * 0.3, seconds * 0.7);
+    /** in the opening, the copy follows the emblem */
+    const introText = () => textTimeline(HOME_EMBLEM, HOME_COPY);
 
     const endIntro = () => {
       if (introDone) return;
@@ -81,7 +86,8 @@ export function HomeStage() {
     const skip = () => {
       if (introDone) return;
       exp?.finishIntro();
-      textTl?.progress(1);
+      // skipped during the gold line, the copy has no timeline yet
+      (textTl ??= introText()).progress(1);
       hero.classList.remove('is-css-intro');
       endIntro();
     };
@@ -105,12 +111,12 @@ export function HomeStage() {
       cssStarted = true;
       html.setAttribute('data-intro', 'playing');
       hero.classList.add('is-css-intro');
-      textTl = introText(MIN_EMBLEM);
+      textTl = introText();
       window.clearTimeout(failTimer);
       failTimer = window.setTimeout(() => {
         hero.classList.remove('is-css-intro');
         endIntro();
-      }, MIN_EMBLEM * 1000);
+      }, HOME_EMBLEM * 1000);
     };
 
     /* ---- WebGL boot ------------------------------------------------------ */
@@ -138,9 +144,8 @@ export function HomeStage() {
         window.clearTimeout(failTimer);
         exp.prepareIntro();
         html.setAttribute('data-intro', 'playing');
-        const seconds = introLeft(HOME_INTRO, MIN_EMBLEM);
-        exp.playIntro(seconds, endIntro);
-        textTl = introText(seconds);
+        exp.playIntro(HOME_EMBLEM, endIntro);
+        textTl = introText();
       } else {
         exp.playSettle();
         textTl = textTimeline(0.25, 1.5);
@@ -196,8 +201,9 @@ export function HomeStage() {
         ease: 'none',
         scrollTrigger: { trigger: hero, start: 'top top', end: '45% top', scrub: true },
       });
-      gsap.to('.hero__meta-wrap', {
-        opacity: 0,
+      gsap.to(['.hero__meta-wrap', '.duns-badge'], {
+        // autoAlpha: once gone, the seal must not take clicks
+        autoAlpha: 0,
         ease: 'none',
         scrollTrigger: { trigger: hero, start: 'top top', end: '20% top', scrub: true },
       });
@@ -207,7 +213,7 @@ export function HomeStage() {
       // never hold the visitor: if WebGL is slow or missing, open with CSS
       failTimer = window.setTimeout(() => {
         if (html.getAttribute('data-intro') === 'pending') cssIntro();
-      }, introLeft(HOME_INTRO - MIN_EMBLEM, 0.4) * 1000);
+      }, HOME_PATIENCE * 1000);
     }
 
     boot().catch(() => {
@@ -275,6 +281,8 @@ export function HomeStage() {
             <span className="hero__rule" aria-hidden="true" />
           </p>
         </div>
+
+        <DunsBadge />
 
         <div className="hero__meta-wrap">
           <div className="hero__meta hero__meta--left">

@@ -6,9 +6,13 @@
 }
 .duns__seal {
   flex: none;
+  width: 114px;
+  height: 97px;
   border: 0;
   /* matches the seal page, so the frame stays transparent on the dark-scheme site */
   color-scheme: light;
+  /* a picture of the seal, seen wherever D&B leaves the frame blank */
+  background: url('../../assets/brand/duns-seal.webp') no-repeat;
 }
 .duns__name {
   font-weight: 500;
