@@ -61,16 +61,16 @@
   visibility: hidden;
   cursor: pointer;
   transition:
-    transform 0.85s var(--ease),
-    filter 0.85s var(--ease),
-    visibility 0s 0.85s;
+    transform 0.425s var(--ease),
+    filter 0.425s var(--ease),
+    visibility 0s 0.425s;
 }
 /* the active card and its neighbours are in view, the next ones glimpsed; the rest wait out of sight */
 .ps-slide.is-near {
   visibility: visible;
   transition:
-    transform 0.85s var(--ease),
-    filter 0.85s var(--ease),
+    transform 0.425s var(--ease),
+    filter 0.425s var(--ease),
     visibility 0s;
 }
 .ps-slide.is-side {
@@ -145,7 +145,7 @@
   order: -1;
   min-height: 0;
   transform: translateX(calc(var(--o) * -6%));
-  transition: transform 0.85s var(--ease);
+  transition: transform 0.425s var(--ease);
 }
 .ps-art img {
   position: absolute;
@@ -154,8 +154,8 @@
   height: 100%;
   object-fit: contain;
   transition:
-    transform 0.6s var(--ease-out),
-    filter 0.6s var(--ease-out);
+    transform 0.3s var(--ease-out),
+    filter 0.3s var(--ease-out);
 }
 .ps-slide.is-side .ps-panel:hover .ps-art img {
   transform: translateY(-16px) scale(1.03);
@@ -221,7 +221,7 @@
   border-radius: 2px;
   background: var(--grad-gold);
   transform-origin: left center;
-  animation: ps-timer 3s linear forwards;
+  animation: ps-timer 1.5s linear forwards;
 }
 .ps.is-paused .ps-thumb__timer,
 .ps:focus-visible .ps-thumb__timer,
