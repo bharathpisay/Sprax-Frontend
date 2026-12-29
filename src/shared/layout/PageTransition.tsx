@@ -31,6 +31,13 @@ const readScroll = () => {
     return 0;
   }
 };
+/** Where a reload or a return from another site should land; 0 on a fresh visit. */
+export const reloadScroll = () => {
+  const nav = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined;
+  return nav?.type === 'reload' || nav?.type === 'back_forward' ? readScroll() : 0;
+};
+/** The home emblem opening only makes sense when the hero is on screen. */
+export const opensOnHero = () => reloadScroll() < window.innerHeight / 2;
 /* While back/forward restores a page, the browser can clamp the scroll to the new
    page's height; that scroll must not overwrite the entry's saved value. */
 let holdSave = false;
@@ -118,9 +125,8 @@ export function TransitionProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('popstate', onPopState);
-    const nav = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined;
-    const y = readScroll();
-    if (y && (nav?.type === 'reload' || nav?.type === 'back_forward')) {
+    const y = reloadScroll();
+    if (y) {
       // wait for fonts and pinned sections, which change the page's height
       document.fonts.ready.then(() =>
         requestAnimationFrame(() => {

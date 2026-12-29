@@ -3,11 +3,15 @@ import { EmblemFallback, type EmblemFallbackHandle } from '../../../shared/emble
 import { Manifesto } from './Manifesto';
 import { gsap, ScrollTrigger } from '../../../shared/lib/gsap';
 import { getDeviceProfile } from '../../../shared/lib/device';
+import { HOME_INTRO, HOME_LINE, introLeft } from '../../../shared/lib/intro';
+import { opensOnHero } from '../../../shared/layout/PageTransition';
 import type { HeroExperience } from './webgl/HeroExperience';
 import { COMPANY } from '../../../shared/content/company';
 import './hero.css';
 
 const TITLE = ['SPRAX', 'GLOBAL'];
+/** the shortest emblem opening that still reads, after a slow load (seconds) */
+const MIN_EMBLEM = 1;
 let liveStages = 0;
 
 /**
@@ -22,7 +26,6 @@ export function HomeStage() {
   const stageRef = useRef<HTMLDivElement>(null);
   const copyRef = useRef<HTMLDivElement>(null);
   const fallbackRef = useRef<EmblemFallbackHandle>(null);
-  const skipRef = useRef<() => void>(() => {});
   const [webgl, setWebgl] = useState(false);
 
   useEffect(() => {
@@ -32,7 +35,8 @@ export function HomeStage() {
     const canvas = canvasRef.current!;
     const stage = stageRef.current!;
     const profile = getDeviceProfile();
-    const introPending = html.getAttribute('data-intro') === 'pending';
+    // reloaded further down the page, the veil (IntroVeil) is the whole opening
+    const introPending = html.getAttribute('data-intro') === 'pending' && opensOnHero();
     let exp: HeroExperience | null = null;
     let disposed = false;
     let introDone = !introPending;
@@ -43,9 +47,10 @@ export function HomeStage() {
     liveStages += 1;
 
     /* ---- hero copy choreography ---------------------------------------- */
-    const textTimeline = (delay: number, fast = false) =>
+    /** the copy arrives over `seconds`; the times below are relative to a 2.15s original */
+    const textTimeline = (delay: number, seconds: number) =>
       ctx.add(() => {
-        const d = fast ? 0.7 : 1;
+        const d = seconds / 2.15;
         const tl = gsap.timeline({ delay });
         tl.fromTo(
           '.hero__char',
@@ -59,9 +64,11 @@ export function HomeStage() {
             { opacity: 1, '--track-boost': '0em', duration: 1.6 * d, ease: 'expo.out' },
             0.55 * d,
           )
-          .fromTo('.hero__meta', { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 1.1 * d, ease: 'power3.out', stagger: 0.12 }, 0.9 * d);
+          .fromTo('.hero__meta', { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 1.1 * d, ease: 'power3.out', stagger: 0.12 * d }, 0.9 * d);
         return tl;
       });
+    /** in the opening, the copy starts while the emblem assembles and lands with it */
+    const introText = (seconds: number) => textTimeline(seconds * 0.3, seconds * 0.7);
 
     const endIntro = () => {
       if (introDone) return;
@@ -78,7 +85,6 @@ export function HomeStage() {
       hero.classList.remove('is-css-intro');
       endIntro();
     };
-    skipRef.current = skip;
     const onKey = (e: KeyboardEvent) => {
       if (['Escape', 'ArrowDown', 'PageDown', ' ', 'End'].includes(e.key)) skip();
     };
@@ -99,11 +105,12 @@ export function HomeStage() {
       cssStarted = true;
       html.setAttribute('data-intro', 'playing');
       hero.classList.add('is-css-intro');
-      textTl = textTimeline(1.5, true);
-      textTl.eventCallback('onComplete', () => {
+      textTl = introText(MIN_EMBLEM);
+      window.clearTimeout(failTimer);
+      failTimer = window.setTimeout(() => {
         hero.classList.remove('is-css-intro');
         endIntro();
-      });
+      }, MIN_EMBLEM * 1000);
     };
 
     /* ---- WebGL boot ------------------------------------------------------ */
@@ -118,6 +125,8 @@ export function HomeStage() {
         dpr: profile.dpr,
       });
       await exp.init();
+      // a fast load still gets its moment of the gold line
+      if (introPending) await new Promise((r) => setTimeout(r, introLeft(HOME_LINE, 0) * 1000));
       if (disposed) {
         exp.dispose();
         return;
@@ -129,11 +138,12 @@ export function HomeStage() {
         window.clearTimeout(failTimer);
         exp.prepareIntro();
         html.setAttribute('data-intro', 'playing');
-        exp.playIntro(endIntro);
-        textTl = textTimeline(1.5, true);
+        const seconds = introLeft(HOME_INTRO, MIN_EMBLEM);
+        exp.playIntro(seconds, endIntro);
+        textTl = introText(seconds);
       } else {
         exp.playSettle();
-        textTl = textTimeline(0.25, true);
+        textTl = textTimeline(0.25, 1.5);
       }
       exp.setActive(true);
       setWebgl(true);
@@ -196,8 +206,8 @@ export function HomeStage() {
     if (introPending) {
       // never hold the visitor: if WebGL is slow or missing, open with CSS
       failTimer = window.setTimeout(() => {
-        if (!exp) cssIntro();
-      }, 3800);
+        if (html.getAttribute('data-intro') === 'pending') cssIntro();
+      }, introLeft(HOME_INTRO - MIN_EMBLEM, 0.4) * 1000);
     }
 
     boot().catch(() => {
@@ -205,7 +215,7 @@ export function HomeStage() {
       if (introPending && !introDone) {
         window.clearTimeout(failTimer);
         cssIntro();
-      } else if (!introPending) textTl = textTimeline(0.25, true);
+      } else if (!introPending) textTl = textTimeline(0.25, 1.5);
     });
 
     return () => {
@@ -281,10 +291,6 @@ export function HomeStage() {
       </section>
 
       <Manifesto />
-
-      <button type="button" className="intro-skip" onClick={() => skipRef.current()}>
-        Skip intro
-      </button>
     </div>
   );
 }

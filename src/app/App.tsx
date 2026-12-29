@@ -1,7 +1,8 @@
 import { useEffect } from 'react';
 import { Route, Routes, useLocation } from 'react-router';
 import { SmoothScrollProvider } from '../shared/lib/smooth-scroll';
-import { TransitionProvider } from '../shared/layout/PageTransition';
+import { opensOnHero, TransitionProvider } from '../shared/layout/PageTransition';
+import { introLeft, PAGE_INTRO } from '../shared/lib/intro';
 import { Header } from '../shared/layout/Header';
 import { Footer } from '../shared/layout/Footer';
 import { Backdrop } from '../shared/system/Backdrop';
@@ -20,14 +21,16 @@ import { Privacy } from '../features/privacy/Privacy';
 import { NotFound } from '../features/not-found/NotFound';
 
 /** Opening veil shown on every full page load. The home page hands it off to its
- *  emblem intro (HomeStage); every other page draws the gold line once and fades. */
+ *  emblem intro (HomeStage); every other page, and a home page reloaded further
+ *  down, draws the gold line once and fades. */
 function IntroVeil() {
   useEffect(() => {
     const html = document.documentElement;
     const home = (location.pathname.replace(/\/+$/, '') || '/') === '/';
-    if (home || html.getAttribute('data-intro') !== 'pending') return;
-    const fade = window.setTimeout(() => html.setAttribute('data-intro', 'playing'), 1100);
-    const done = window.setTimeout(() => html.removeAttribute('data-intro'), 1500);
+    if ((home && opensOnHero()) || html.getAttribute('data-intro') !== 'pending') return;
+    const end = introLeft(PAGE_INTRO, 0.3) * 1000;
+    const fade = window.setTimeout(() => html.setAttribute('data-intro', 'playing'), end - 300);
+    const done = window.setTimeout(() => html.removeAttribute('data-intro'), end);
     return () => {
       window.clearTimeout(fade);
       window.clearTimeout(done);

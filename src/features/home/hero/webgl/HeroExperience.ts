@@ -408,10 +408,11 @@ export class HeroExperience {
     this.applyPieces();
   }
 
-  playIntro(onDone?: () => void) {
+  playIntro(seconds: number, onDone?: () => void) {
     const st = this.st;
     const tl = gsap.timeline({ onComplete: () => onDone?.() });
-    // ~1.5s: pieces assemble while streak, ring, particles and sweep run alongside
+    // pieces assemble while streak, ring, particles and sweep run alongside;
+    // the times below are relative and get squeezed into `seconds`
     tl.to(st, { streak: 1, duration: 0.7, ease: 'power2.inOut' }, 0);
     tl.to(st, { exposure: 1, duration: 0.7, ease: 'power2.out' }, 0.1);
     tl.to(st, { intro: 1, duration: 1.0, ease: 'power2.inOut' }, 0.15);
@@ -425,6 +426,7 @@ export class HeroExperience {
     tl.to(st, { sweepAmt: 1.1, duration: 0.15, ease: 'power1.out' }, 1.0);
     tl.to(st, { sweepAmt: 0, duration: 0.3, ease: 'power1.in' }, 1.2);
     tl.to(st, { interact: 1, duration: 0.5, ease: 'power2.inOut' }, 1.0);
+    tl.duration(seconds);
     this.introTl = tl;
     return tl;
   }

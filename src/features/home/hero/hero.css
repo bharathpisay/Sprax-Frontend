@@ -60,11 +60,15 @@ html[data-intro] .hero:not(.is-css-intro) .emblem-css {
   visibility: hidden;
   transition: none;
 }
+/* show the poster at once: its own fade holds visibility back for a second */
+.hero.is-css-intro .emblem-css:not(.is-hidden) {
+  transition: none;
+}
 .hero.is-css-intro .emblem-css__body {
-  animation: emblem-rise 1.5s var(--ease-out) both;
+  animation: emblem-rise 1s var(--ease-out) both;
 }
 .hero.is-css-intro .emblem-css__sheen {
-  animation: sheen-pass 1s 0.5s var(--ease-in-out) both;
+  animation: sheen-pass 0.7s 0.3s var(--ease-in-out) both;
 }
 @keyframes emblem-rise {
   from {
@@ -244,38 +248,6 @@ html[data-intro] .hero:not(.is-css-intro) .emblem-css {
   }
 }
 
-.intro-skip {
-  display: none;
-  position: fixed;
-  right: var(--gutter);
-  bottom: clamp(22px, 4svh, 40px);
-  z-index: calc(var(--z-intro) + 1);
-  align-items: center;
-  gap: 10px;
-  padding: 10px 2px;
-  font-family: var(--font-mono);
-  font-size: 0.68rem;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--fg-3);
-  transition: color var(--dur-2) var(--ease-out);
-}
-.intro-skip::before {
-  content: '';
-  width: 18px;
-  height: 1px;
-  background: currentColor;
-}
-.intro-skip:hover,
-.intro-skip:focus-visible {
-  color: var(--champagne);
-}
-html[data-intro] .intro-skip {
-  display: inline-flex;
-}
-html[data-intro] .hero__meta-wrap {
-  visibility: hidden;
-}
 
 /* ------------------------------------------------------------ manifesto */
 .manifesto {

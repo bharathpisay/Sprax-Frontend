@@ -181,13 +181,13 @@ html[data-intro='pending'] .intro-veil {
 }
 html[data-intro='playing'] .intro-veil {
   display: grid;
-  animation: veil-out 0.4s var(--ease-out) forwards;
+  animation: veil-out 0.3s var(--ease-out) forwards;
 }
 .intro-veil__line {
   width: min(240px, 42vw);
   height: 1px;
   background: linear-gradient(90deg, transparent, var(--gold), transparent);
-  animation: veil-line 2.2s var(--ease-in-out) infinite;
+  animation: veil-line 1s var(--ease-in-out) infinite;
 }
 @keyframes veil-line {
   0% {
@@ -210,7 +210,7 @@ html[data-intro='playing'] .intro-veil {
   }
 }
 
-html[data-intro] .site-header {
+html[data-intro='pending'] .site-header {
   opacity: 0;
   transform: translateY(-14px);
   pointer-events: none;
@@ -219,11 +219,11 @@ html[data-intro] .site-header {
 /* the opening plays for everyone, so exempt it from the reduced-motion clamp below */
 @media (prefers-reduced-motion: reduce) {
   html[data-intro] .intro-veil__line {
-    animation-duration: 2.2s !important;
+    animation-duration: 1s !important;
     animation-iteration-count: infinite !important;
   }
   html[data-intro='playing'] .intro-veil {
-    animation-duration: 0.4s !important;
+    animation-duration: 0.3s !important;
   }
 }
 
