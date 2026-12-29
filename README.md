@@ -100,7 +100,7 @@ src/
     lib/                device profile, smooth scroll (Lenis), GSAP setup, springs, pointer
     styles/             tokens, base, type, shared UI
   assets/               brand, products, services and closing artwork (.webp)
-.scripts/prerender.mjs  writes dist/<route>/index.html, dist/404.html and the optional sitemap
+vite.config.ts          also prerenders: dist/<route>/index.html, dist/404.html and the optional sitemap
 brand/original/         the logo files as supplied: never edited (local only, not in git)
 public/                 favicons, app icons, Open Graph image, robots.txt, web manifest
 ```
