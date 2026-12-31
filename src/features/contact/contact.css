@@ -36,6 +36,7 @@
 }
 .contact__channels dd {
   color: var(--fg);
+  white-space: pre-line; /* keeps the address on its supplied lines */
 }
 .contact__next {
   display: grid;

@@ -96,9 +96,16 @@
 
 .site-footer__grid {
   display: grid;
-  grid-template-columns: minmax(150px, 0.7fr) minmax(160px, 0.8fr) minmax(0, 3fr) minmax(200px, 0.9fr);
+  /* the last column is wide enough for each line of the office address */
+  grid-template-columns: minmax(150px, 0.7fr) minmax(160px, 0.8fr) minmax(0, 3fr) minmax(260px, 1fr);
   gap: clamp(32px, 4vw, 72px);
   padding-block: clamp(48px, 6vw, 88px);
+}
+/* narrower desktops: give the product columns their room back; the address wraps */
+@media (max-width: 1279px) {
+  .site-footer__grid {
+    grid-template-columns: minmax(150px, 0.7fr) minmax(160px, 0.8fr) minmax(0, 3fr) minmax(200px, 0.9fr);
+  }
 }
 
 .site-footer__services {
@@ -159,6 +166,7 @@
 .site-footer__contact dd {
   font-size: 0.95rem;
   color: var(--fg-2);
+  white-space: pre-line; /* keeps the address on its supplied lines */
 }
 
 .site-footer__bottom {

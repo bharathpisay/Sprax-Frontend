@@ -19,12 +19,13 @@ export const COMPANY = {
 
   // ---- Confirmed by SPRAX GLOBAL ------------------------------------------
   email: 'info@spraxglobal.com' as string | null,
+  /** Three lines, as SPRAX GLOBAL supplied it (shown with white-space: pre-line); D‑Block uses a non-breaking hyphen so it never splits. */
+  address: 'Office Number 2003, D‑Block,\nHorizon Tower, Ajman Rashidiya 1,\nAjman, United Arab Emirates' as string | null,
   /** Dun & Bradstreet number, as shown on the company's D-U-N-S Registered profile. */
   duns: '571274100',
 
   // ---- Awaiting confirmation ---------------------------------------------
   phone: null as string | null,
-  address: 'P.O. Box 870, Ajman' as string | null,
   businessHours: null as string | null,
   founded: null as string | null,
   headquarters: null as string | null,
